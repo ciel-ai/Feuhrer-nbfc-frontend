@@ -1,21 +1,30 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
-  TouchableOpacity,
+  Pressable,
+  RefreshControl,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { useLoans } from '@/src/features/loans/queries/useLoans';
 import { formatCurrency, formatDate } from '@/src/core/utils/formatters';
+import { scale } from '@/src/core/utils/responsive';
 
 export default function LoansScreen() {
-  const { data: activeLoans = [] } = useLoans();
+  const { data: activeLoans = [], refetch } = useLoans();
+
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await refetch();
+    setRefreshing(false);
+  }, [refetch]);
 
   const loanProducts = [
     {
@@ -35,14 +44,20 @@ export default function LoansScreen() {
       route: '/(main)/apply/affordable-housing',
     },
     {
-      id: 'business_loan',
-      title: 'Business Loan',
-      description: 'Growth capital for MSMEs, no collateral required.',
-      rate: 'From 9% p.a.',
-      icon: 'briefcase' as const,
-      route: '/(main)/apply/business-loan',
+      id: 'gold_loan',
+      title: 'Gold Loan',
+      description: 'Pledge gold and get same-day disbursal.',
+      rate: 'From 0.88%/month',
+      icon: 'diamond' as const,
+      route: '/(main)/apply/gold-loan',
     },
   ];
+
+  const loanTypeLabel = (type: string) => {
+    if (type === 'gold_loan') return 'Gold Loan';
+    if (type === 'affordable_housing') return 'Affordable Housing Loan';
+    return 'Consumer Durable Loan';
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -50,19 +65,33 @@ export default function LoansScreen() {
         <Text style={styles.headerTitle}>My Loans</Text>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[Colors.primary]}
+            tintColor={Colors.primary}
+          />
+        }
+      >
         {activeLoans.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Active Loans</Text>
             {activeLoans.map((loan) => (
-              <TouchableOpacity
+              <Pressable
                 key={loan.id}
-                style={styles.loanCard}
+                style={({ pressed }) => [styles.loanCard, pressed && { opacity: 0.85 }]}
                 onPress={() => router.push(`/(main)/loan-detail/${loan.id}`)}
+                android_ripple={{ color: `${Colors.primary}10`, borderless: false }}
+                accessibilityRole="button"
+                accessibilityLabel={`View loan ${loan.id}`}
               >
                 <View style={styles.loanCardHeader}>
                   <View>
-                    <Text style={styles.loanType}>Consumer Durable Loan</Text>
+                    <Text style={styles.loanType}>{loanTypeLabel(loan.type)}</Text>
                     <Text style={styles.loanId}>#{loan.id.toUpperCase()}</Text>
                   </View>
                   <View style={styles.statusBadge}>
@@ -84,7 +113,7 @@ export default function LoansScreen() {
                     <Text style={styles.detailValue}>{formatDate(loan.nextDueDate)}</Text>
                   </View>
                 </View>
-              </TouchableOpacity>
+              </Pressable>
             ))}
           </View>
         )}
@@ -92,13 +121,16 @@ export default function LoansScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Apply for a Loan</Text>
           {loanProducts.map((product) => (
-            <TouchableOpacity
+            <Pressable
               key={product.id}
-              style={styles.productRow}
+              style={({ pressed }) => [styles.productRow, pressed && { opacity: 0.85 }]}
               onPress={() => router.push(product.route as Parameters<typeof router.push>[0])}
+              android_ripple={{ color: `${Colors.primary}10`, borderless: false }}
+              accessibilityRole="button"
+              accessibilityLabel={`Apply for ${product.title}`}
             >
               <View style={styles.productIcon}>
-                <Ionicons name={product.icon} size={20} color={Colors.primary} />
+                <Ionicons name={product.icon} size={scale(20)} color={Colors.primary} />
               </View>
               <View style={styles.productContent}>
                 <Text style={styles.productTitle}>{product.title}</Text>
@@ -106,9 +138,9 @@ export default function LoansScreen() {
               </View>
               <View style={styles.productRate}>
                 <Text style={styles.productRateText}>{product.rate}</Text>
-                <Ionicons name="chevron-forward" size={14} color={Colors.textDisabled} />
+                <Ionicons name="chevron-forward" size={scale(14)} color={Colors.textDisabled} />
               </View>
-            </TouchableOpacity>
+            </Pressable>
           ))}
         </View>
       </ScrollView>
@@ -142,7 +174,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     borderRadius: BorderRadius.lg,
     padding: Spacing.md,
-    ...Shadow.small,
+    ...Shadow.medium,
     borderWidth: 1,
     borderColor: Colors.border,
   },
@@ -170,6 +202,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 99,
+    borderWidth: 1,
+    borderColor: `${Colors.success}33`,
   },
   statusDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Colors.success },
   statusText: { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: Colors.success },
@@ -186,12 +220,12 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
     borderWidth: 1,
     borderColor: Colors.border,
-    ...Shadow.small,
+    ...Shadow.medium,
   },
   productIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: scale(42),
+    height: scale(42),
+    borderRadius: scale(21),
     backgroundColor: Colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',

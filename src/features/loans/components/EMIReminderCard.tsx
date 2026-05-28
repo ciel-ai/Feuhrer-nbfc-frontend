@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
+import { scale } from '@/src/core/utils/responsive';
 
 interface EMIReminderCardProps {
   daysUntilDue: number;
@@ -14,15 +15,21 @@ export function EMIReminderCard({ daysUntilDue, bankName, onPress }: EMIReminder
   const isUrgent = daysUntilDue <= 3;
 
   return (
-    <TouchableOpacity
-      style={[styles.card, isUrgent && styles.cardUrgent]}
+    <Pressable
+      style={({ pressed }) => [
+        styles.card,
+        isUrgent && styles.cardUrgent,
+        pressed && { opacity: 0.85 },
+      ]}
       onPress={onPress}
-      activeOpacity={0.8}
+      android_ripple={{ color: `${Colors.primary}10`, borderless: false }}
+      accessibilityRole="button"
+      accessibilityLabel={`EMI due in ${daysUntilDue} days, maintain balance in ${bankName}`}
     >
-      <View style={styles.iconContainer}>
+      <View style={[styles.iconContainer, isUrgent && styles.iconContainerUrgent]}>
         <Ionicons
           name="calendar"
-          size={22}
+          size={scale(22)}
           color={isUrgent ? Colors.error : Colors.primary}
         />
       </View>
@@ -32,8 +39,8 @@ export function EMIReminderCard({ daysUntilDue, bankName, onPress }: EMIReminder
         </Text>
         <Text style={styles.subtitle}>Maintain balance in {bankName}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={Colors.textDisabled} />
-    </TouchableOpacity>
+      <Ionicons name="chevron-forward" size={scale(18)} color={Colors.textDisabled} />
+    </Pressable>
   );
 }
 
@@ -55,13 +62,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF9F9',
   },
   iconContainer: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: scale(42),
+    height: scale(42),
+    borderRadius: scale(21),
     backgroundColor: Colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: Spacing.md,
+  },
+  iconContainerUrgent: {
+    backgroundColor: Colors.errorLight,
   },
   content: {
     flex: 1,

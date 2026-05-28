@@ -35,6 +35,7 @@ interface KycStore extends KycEngineState {
   setEngineState: (state: Partial<KycEngineState>) => void;
   saveIntentDestination: (dest: KycIntentDestination) => void;
   consumeIntentDestination: () => KycIntentDestination | null;
+  clearIntent: () => void;
   reset: () => void;
 }
 
@@ -84,6 +85,8 @@ export const useKycStore = create<KycStore>()(
         return current;
       },
 
+      clearIntent: () => set({ intentDestination: null }),
+
       reset: () => set({ ...defaultState }),
     }),
     {
@@ -100,7 +103,20 @@ export const useKycStore = create<KycStore>()(
         failure: state.failure,
       }),
       onRehydrateStorage: () => (state) => {
-        useKycStore.setState({ isHydrated: true });
+        // If the app was killed mid-KYC, reset the flow on cold start.
+        // The user must re-enter KYC via an intent (checkout/apply).
+        // Only COMPLETED status survives across sessions.
+        const wasInterrupted = state?.status === KycStatus.IN_PROGRESS;
+        useKycStore.setState({
+          isHydrated: true,
+          ...(wasInterrupted ? {
+            status: KycStatus.NOT_STARTED,
+            currentStep: KycStep.PERMISSIONS,
+          } : {}),
+          // Always clear stale intent so checkout/repayment screens
+          // don't appear on cold start.
+          intentDestination: null,
+        });
       },
     }
   )

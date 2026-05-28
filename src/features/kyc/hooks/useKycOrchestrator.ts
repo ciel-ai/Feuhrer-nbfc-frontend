@@ -95,11 +95,10 @@ export function useKycOrchestrator(options: UseKycOrchestratorOptions = {}) {
         return;
       }
 
-      // Resolve Navigation
+      // Resolve Navigation — each screen tracks its own STEP_VIEWED on mount,
+      // so we only navigate here.
       const nextRoute = resolveNavigation(nextStep);
       if (nextRoute) {
-        // Track the view of the next step
-        analytics.trackStepViewed(nextStep);
         router.push(nextRoute);
       }
     },
@@ -130,20 +129,36 @@ export function useKycOrchestrator(options: UseKycOrchestratorOptions = {}) {
    * Internals
    */
   const handleCompletion = useCallback(async () => {
-    const dest = store.consumeIntentDestination();
-    
-    if (dest) {
-      // Use router.replace to restore intent, removing KYC from stack
-      router.replace({ pathname: dest.href as any, params: dest.params });
+    // Use getState() instead of the closed-over `store` reference to guarantee
+    // we always read fresh state — avoids stale-closure bugs when useMutation's
+    // onSuccess fires after a re-render has changed the store object reference.
+    const { intentDestination, clearIntent } = useKycStore.getState();
+    clearIntent();
+
+    // Guard against '/' as intent href — this happens when usePathname() is used
+    // for an index route (groups + index are transparent in URLs) and there is no
+    // app/index.tsx. Navigating to '/' in that case causes an unhandled GO_BACK error.
+    //
+    // Also normalise bare group paths like '/(checkout)' → '/(checkout)/index'.
+    // useSegments() returns group names without the trailing /index segment, but
+    // router.replace() needs a real screen path — otherwise Expo Router cannot
+    // resolve the group root and internally falls back to a GO_BACK action.
+    const rawHref = intentDestination?.href ?? '';
+    const isValidHref = rawHref && rawHref !== '/';
+    const resolvedHref = isValidHref && /^\/((?:\(\w[\w-]*\))|\w[\w-]*)$/.test(rawHref)
+      ? `${rawHref}/index`
+      : rawHref;
+
+    if (isValidHref) {
+      router.replace({ pathname: resolvedHref as any, params: intentDestination?.params });
     } else {
-      // Default fallback
       router.replace('/(main)/(tabs)/home');
     }
 
     if (onComplete) {
       await onComplete();
     }
-  }, [store, onComplete]);
+  }, [onComplete]);
 
 
   return {

@@ -33,6 +33,14 @@ export const Colors = {
 
   tabBarActive: '#1A56DB',
   tabBarInactive: '#9CA3AF',
+
+  purple: '#7C3AED',
+  purpleLight: '#EDE9FE',
+  teal: '#0D9488',
+  tealLight: '#CCFBF1',
+  googleBlue: '#1A73E8',
+  googleBlueLight: '#E8F0FE',
+  successEmphasis: '#F0FDF4',
 } as const;
 
 export type ColorKey = keyof typeof Colors;

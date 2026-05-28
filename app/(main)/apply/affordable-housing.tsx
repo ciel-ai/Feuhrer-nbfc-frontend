@@ -3,11 +3,12 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
-  TouchableOpacity,
+  Pressable,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
@@ -42,9 +43,14 @@ export default function AffordableHousingScreen() {
             <Text style={styles.pmayBadgeText}>PMAY SUBSIDY</Text>
           </View>
           <Text style={styles.pmayTitle}>Get PMAY Subsidy benefits up to ₹2.67 Lakh</Text>
-          <TouchableOpacity onPress={() => Alert.alert('PMAY', 'Pradhan Mantri Awas Yojana provides credit linked subsidy to home loan borrowers.')}>
+          <Pressable
+            onPress={() => Alert.alert('PMAY', 'Pradhan Mantri Awas Yojana provides credit linked subsidy to home loan borrowers.')}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            android_ripple={{ color: 'rgba(255,255,255,0.2)', borderless: true }}
+            accessibilityRole="button"
+          >
             <Text style={styles.pmayLink}>Check Details →</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
 
         {/* Details grid */}
@@ -93,7 +99,7 @@ export default function AffordableHousingScreen() {
       <View style={styles.footer}>
         <Button
           title="Check Eligibility"
-          onPress={() => Alert.alert('Eligibility Check', 'Our team will contact you within 24 hours.')}
+          onPress={() => router.push('/(main)/apply/housing-apply')}
         />
       </View>
     </SafeAreaView>

@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
-import { router } from 'expo-router';
+import { View, Text, Pressable, StyleSheet, Platform, StatusBar } from 'react-native';
 import { safeBack } from '@/src/core/utils/navigation';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Typography } from '@/src/core/theme/typography';
 import { Spacing } from '@/src/core/theme/spacing';
+import { scale } from '@/src/core/utils/responsive';
 
 interface HeaderProps {
   title?: string;
@@ -14,6 +14,10 @@ interface HeaderProps {
   rightComponent?: React.ReactNode;
   titleColor?: string;
 }
+
+const ANDROID_TOP_PAD = Platform.OS === 'android'
+  ? (StatusBar.currentHeight ?? 24)
+  : 0;
 
 export function Header({
   title,
@@ -33,13 +37,16 @@ export function Header({
   return (
     <View style={styles.container}>
       {showBack ? (
-        <TouchableOpacity
+        <Pressable
           onPress={handleBack}
           style={styles.backButton}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          android_ripple={{ color: `${Colors.primary}20`, borderless: true, radius: 20 }}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
-          <Ionicons name="arrow-back" size={24} color={Colors.primary} />
-        </TouchableOpacity>
+          <Ionicons name="arrow-back" size={scale(24)} color={Colors.primary} />
+        </Pressable>
       ) : (
         <View style={styles.placeholder} />
       )}
@@ -64,20 +71,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: Spacing.md,
-    paddingTop: Platform.OS === 'android' ? Spacing.sm : 0,
+    paddingTop: ANDROID_TOP_PAD,
     paddingBottom: Spacing.sm,
     backgroundColor: Colors.background,
-    minHeight: 52,
+    minHeight: scale(52),
   },
   backButton: {
-    width: 40,
-    height: 40,
+    width: scale(40),
+    height: scale(40),
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 20,
+    borderRadius: scale(20),
   },
   placeholder: {
-    width: 40,
+    width: scale(40),
   },
   titlePlaceholder: {
     flex: 1,
@@ -88,7 +95,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   right: {
-    width: 40,
+    width: scale(40),
     alignItems: 'flex-end',
   },
 });

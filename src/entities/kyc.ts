@@ -13,6 +13,7 @@ export enum KycStep {
   REVIEW = 'REVIEW',
   COMPLETED = 'COMPLETED',
   REJECTED = 'REJECTED',
+  LOAN_WORKFLOW = 'LOAN_WORKFLOW',
 }
 
 export enum KycStatus {
@@ -106,6 +107,7 @@ export type KycPayloadMap = {
   [KycStep.REVIEW]: undefined;
   [KycStep.COMPLETED]: undefined;
   [KycStep.REJECTED]: undefined;
+  [KycStep.LOAN_WORKFLOW]: undefined;
 };
 
 export type KycStepPayload<T extends KycStep> = KycPayloadMap[T];

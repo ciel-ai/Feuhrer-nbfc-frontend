@@ -1,34 +1,30 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
-  SafeAreaView,
+  Pressable,
   Alert,
+  RefreshControl,
+  useWindowDimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
+import { Spacing } from '@/src/core/theme/spacing';
 import { PromoCarousel } from '@/src/features/loans/components/PromoCarousel';
 import { ActiveLoanCard } from '@/src/features/loans/components/ActiveLoanCard';
 import { EMIReminderCard } from '@/src/features/loans/components/EMIReminderCard';
 import { LoanProductCard } from '@/src/features/loans/components/LoanProductCard';
-import { Badge } from '@/src/shared/components/common/Badge';
+import { QuickServicesGrid } from '@/src/features/loans/components/QuickServicesGrid';
+import { ExploreSection } from '@/src/features/loans/components/ExploreSection';
 import { ErrorView } from '@/src/shared/components/common/ErrorView';
 import { LoadingSpinner } from '@/src/shared/components/common/LoadingSpinner';
-import { useAuthStore } from '@/src/store/authStore';
 import { useUserStore } from '@/src/store/userStore';
 import { useLoans } from '@/src/features/loans/queries/useLoans';
-
-interface QuickService {
-  id: string;
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  onPress: () => void;
-}
+import { scale } from '@/src/core/utils/responsive';
 
 interface LoanProduct {
   id: string;
@@ -45,7 +41,7 @@ const LOAN_PRODUCTS: LoanProduct[] = [
   {
     id: 'consumer_durable',
     title: 'Consumer Durable',
-    subtitle: 'Starting @ 9% p.a.',
+    subtitle: 'Check eligibility now',
     icon: 'phone-portrait',
     iconColor: Colors.primary,
     iconBg: Colors.primaryLight,
@@ -61,35 +57,34 @@ const LOAN_PRODUCTS: LoanProduct[] = [
     route: '/(main)/apply/affordable-housing',
   },
   {
-    id: 'business_loan',
-    title: 'Business Loan',
-    subtitle: 'Starting @ 9% p.a.',
-    icon: 'briefcase',
-    iconColor: '#7C3AED',
-    iconBg: '#EDE9FE',
-    route: '/(main)/apply/business-loan',
-  },
-  {
     id: 'gold_loan',
     title: 'Gold Loan',
-    subtitle: 'Launching Soon',
+    subtitle: 'Starting @ 0.88%/month',
     icon: 'diamond',
     iconColor: Colors.gold,
     iconBg: Colors.goldLight,
     route: '/(main)/apply/gold-loan',
-    isComingSoon: true,
   },
 ];
 
 export default function HomeScreen() {
   const user = useUserStore((s) => s.user);
+  const { width: screenWidth } = useWindowDimensions();
+  const gridItemWidth = (screenWidth - Spacing.xl * 2 - Spacing.sm) / 2;
 
-  const { 
-    data: activeLoans = [], 
-    isLoading: isLoansLoading, 
-    isError: loansError, 
-    refetch: fetchLoans 
+  const {
+    data: activeLoans = [],
+    isLoading: isLoansLoading,
+    isError: loansError,
+    refetch: fetchLoans
   } = useLoans();
+
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchLoans();
+    setRefreshing(false);
+  }, [fetchLoans]);
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -98,39 +93,55 @@ export default function HomeScreen() {
     return 'Good evening,';
   };
 
-  const quickServices: QuickService[] = [
+  const FEATURE_FLAGS = { cibil: true, payments: true, support: true };
+
+  const quickServices = [
     {
       id: 'calculator',
       label: 'Calculator',
-      icon: 'calculator',
-      onPress: () => router.push('/(main)/apply/consumer-durable'),
+      icon: 'calculator' as const,
+      onPress: () => router.push('/(main)/calculator'),
     },
-    {
+    FEATURE_FLAGS.cibil && {
       id: 'cibil',
       label: 'CIBIL',
-      icon: 'bar-chart',
-      onPress: () => Alert.alert('CIBIL Check', 'Coming soon!'),
+      icon: 'bar-chart' as const,
+      onPress: () => Alert.alert('CIBIL Score', 'Your CIBIL score and report will be available here. Coming soon.'),
     },
-    {
+    FEATURE_FLAGS.payments && {
       id: 'payments',
       label: 'Payments',
-      icon: 'wallet',
-      onPress: () => Alert.alert('Payments', 'Coming soon!'),
+      icon: 'wallet' as const,
+      onPress: () => Alert.alert('Payments', 'View EMI history, make prepayments, and download receipts here. Coming soon.'),
     },
-    {
+    FEATURE_FLAGS.support && {
       id: 'support',
       label: 'Support',
-      icon: 'headset',
+      icon: 'headset' as const,
       onPress: () => Alert.alert('Support', 'Call us at 1800-XXX-XXXX'),
     },
-  ];
+  ].filter(Boolean) as Array<{
+    id: string;
+    label: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    onPress: () => void;
+  }>;
 
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[Colors.primary]}
+            tintColor={Colors.primary}
+          />
+        }
       >
         {/* Top bar */}
         <View style={styles.topBar}>
@@ -145,22 +156,26 @@ export default function HomeScreen() {
               <Text style={styles.userName}>{user?.name ?? 'User'}</Text>
             </View>
           </View>
-          <TouchableOpacity style={styles.bellButton}>
-            <Ionicons name="notifications-outline" size={24} color={Colors.textPrimary} />
+          <Pressable
+            style={styles.bellButton}
+            onPress={() => router.push('/(main)/notifications')}
+            android_ripple={{ color: `${Colors.primary}15`, borderless: true, radius: 20 }}
+            accessibilityRole="button"
+            accessibilityLabel="Notifications"
+          >
+            <Ionicons name="notifications-outline" size={scale(24)} color={Colors.textPrimary} />
             <View style={styles.notifDot} />
-          </TouchableOpacity>
+          </Pressable>
         </View>
 
-        {/* Promo Carousel */}
         <PromoCarousel />
 
-        {/* Active Loan Card */}
         {isLoansLoading ? (
           <View style={styles.loadingContainer}>
             <LoadingSpinner size={32} color={Colors.primary} />
           </View>
         ) : loansError ? (
-          <ErrorView 
+          <ErrorView
             title="Failed to load loans"
             message="We couldn't fetch your active loans. Please check your connection."
             onRetry={fetchLoans}
@@ -172,7 +187,6 @@ export default function HomeScreen() {
           />
         ) : null}
 
-        {/* EMI Reminder */}
         <EMIReminderCard
           daysUntilDue={3}
           bankName="HDFC A/C"
@@ -183,57 +197,17 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Quick Services</Text>
-            <TouchableOpacity>
+            <Pressable accessibilityRole="button" accessibilityLabel="See all quick services">
               <Text style={styles.seeAll}>See All</Text>
-            </TouchableOpacity>
+            </Pressable>
           </View>
-          <View style={styles.quickGrid}>
-            {quickServices.map((service) => (
-              <TouchableOpacity
-                key={service.id}
-                style={styles.quickItem}
-                onPress={service.onPress}
-              >
-                <View style={styles.quickIconCircle}>
-                  <Ionicons name={service.icon} size={22} color={Colors.textSecondary} />
-                </View>
-                <Text style={styles.quickLabel}>{service.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
+          <QuickServicesGrid services={quickServices} />
         </View>
 
         {/* Explore More */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Explore More</Text>
-          <View style={styles.exploreCard}>
-            <TouchableOpacity
-              style={styles.exploreRow}
-              onPress={() => router.push('/(main)/apply/gold-loan')}
-            >
-              <View style={styles.exploreIconCircle}>
-                <Ionicons name="diamond" size={20} color={Colors.gold} />
-              </View>
-              <View style={styles.exploreContent}>
-                <Text style={styles.exploreTitle}>Gold Loans</Text>
-                <Text style={styles.exploreSubtitle}>Starting @ 0.88% per month</Text>
-              </View>
-              <Badge label="Coming Soon" variant="comingSoon" />
-            </TouchableOpacity>
-
-            <View style={styles.exploreDivider} />
-
-            <TouchableOpacity style={styles.exploreRow}>
-              <View style={[styles.exploreIconCircle, { backgroundColor: Colors.successLight }]}>
-                <Ionicons name="people" size={20} color={Colors.success} />
-              </View>
-              <View style={styles.exploreContent}>
-                <Text style={styles.exploreTitle}>Refer & Earn</Text>
-                <Text style={styles.exploreSubtitle}>Earn ₹500/lead</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={16} color={Colors.textDisabled} />
-            </TouchableOpacity>
-          </View>
+          <ExploreSection />
         </View>
 
         {/* Loan Products */}
@@ -241,7 +215,7 @@ export default function HomeScreen() {
           <Text style={styles.sectionTitle}>Loan Products</Text>
           <View style={styles.loanGrid}>
             {LOAN_PRODUCTS.map((product) => (
-              <View key={product.id} style={styles.loanGridItem}>
+              <View key={product.id} style={{ width: gridItemWidth }}>
                 <LoanProductCard
                   title={product.title}
                   subtitle={product.subtitle}
@@ -285,9 +259,9 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: scale(40),
+    height: scale(40),
+    borderRadius: scale(20),
     backgroundColor: Colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
@@ -309,8 +283,8 @@ const styles = StyleSheet.create({
   },
   bellButton: {
     position: 'relative',
-    width: 40,
-    height: 40,
+    width: scale(40),
+    height: scale(40),
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -349,81 +323,10 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
 
-  quickGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  quickItem: {
-    flex: 1,
-    alignItems: 'center',
-    gap: Spacing.xs,
-  },
-  quickIconCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: Colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    ...Shadow.small,
-  },
-  quickLabel: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 11,
-    color: Colors.textSecondary,
-  },
-
-  exploreCard: {
-    backgroundColor: Colors.background,
-    borderRadius: BorderRadius.lg,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    overflow: 'hidden',
-    ...Shadow.small,
-  },
-  exploreRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: Spacing.md,
-  },
-  exploreDivider: {
-    height: 1,
-    backgroundColor: Colors.border,
-    marginLeft: 56,
-  },
-  exploreIconCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: Colors.goldLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: Spacing.md,
-  },
-  exploreContent: {
-    flex: 1,
-  },
-  exploreTitle: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
-    color: Colors.textPrimary,
-    marginBottom: 2,
-  },
-  exploreSubtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
-    color: Colors.textSecondary,
-  },
-
   loanGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.sm,
-  },
-  loanGridItem: {
-    width: '48%',
   },
 
   bottomPad: { height: Spacing.xl },

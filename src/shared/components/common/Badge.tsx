@@ -14,19 +14,13 @@ interface BadgeProps {
 
 export function Badge({ label, variant = 'comingSoon', style }: BadgeProps) {
   return (
-    <View style={[styles.base, styles[variant], style]}>
+    <View style={[styles.base, variantStyles[variant], style]}>
       <Text style={[styles.text, textStyles[variant]]}>{label}</Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  base: {
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 3,
-    borderRadius: BorderRadius.full,
-    alignSelf: 'flex-start',
-  },
+const variantStyles = StyleSheet.create({
   comingSoon: {
     backgroundColor: Colors.comingSoonBg,
     borderWidth: 1,
@@ -34,19 +28,23 @@ const styles = StyleSheet.create({
   },
   success: {
     backgroundColor: Colors.successLight,
+    borderWidth: 1,
+    borderColor: `${Colors.success}33`,
   },
   error: {
     backgroundColor: Colors.errorLight,
+    borderWidth: 1,
+    borderColor: `${Colors.error}33`,
   },
   info: {
     backgroundColor: Colors.primaryLight,
+    borderWidth: 1,
+    borderColor: `${Colors.primary}33`,
   },
   warning: {
     backgroundColor: Colors.goldLight,
-  },
-  text: {
-    ...Typography.tiny,
-    fontWeight: '600',
+    borderWidth: 1,
+    borderColor: `${Colors.gold}33`,
   },
 });
 
@@ -57,3 +55,16 @@ const textStyles: Record<BadgeVariant, { color: string }> = {
   info: { color: Colors.primary },
   warning: { color: Colors.goldDark },
 };
+
+const styles = StyleSheet.create({
+  base: {
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 3,
+    borderRadius: BorderRadius.full,
+    alignSelf: 'flex-start',
+  },
+  text: {
+    ...Typography.tiny,
+    fontWeight: '600',
+  },
+});

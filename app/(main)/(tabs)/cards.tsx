@@ -1,24 +1,43 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
+import React, { useState, useCallback } from 'react';
+import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing } from '@/src/core/theme/spacing';
+import { scale } from '@/src/core/utils/responsive';
 
 export default function CardsScreen() {
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await new Promise((r) => setTimeout(r, 600));
+    setRefreshing(false);
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Cards</Text>
       </View>
-      <View style={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[Colors.primary]}
+            tintColor={Colors.primary}
+          />
+        }
+      >
         <View style={styles.emptyState}>
-          <Ionicons name="card-outline" size={64} color={Colors.textDisabled} />
+          <Ionicons name="card-outline" size={scale(64)} color={Colors.textDisabled} />
           <Text style={styles.emptyTitle}>No Cards Yet</Text>
           <Text style={styles.emptySubtitle}>
             Your credit and debit cards will appear here once linked.
           </Text>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -37,7 +56,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: Colors.textPrimary,
   },
-  content: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.xl },
+  content: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.xl },
   emptyState: { alignItems: 'center', gap: Spacing.md },
   emptyTitle: {
     fontFamily: 'Inter_700Bold',

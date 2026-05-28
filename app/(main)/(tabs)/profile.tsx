@@ -3,17 +3,19 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
-  TouchableOpacity,
+  Pressable,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { useAuthStore } from '@/src/store/authStore';
 import { useUserStore } from '@/src/store/userStore';
 import { useServices } from '@/src/core/services/ServiceProvider';
+import { scale } from '@/src/core/utils/responsive';
 
 interface ProfileMenuItem {
   id: string;
@@ -47,12 +49,12 @@ export default function ProfileScreen() {
   };
 
   const menuItems: ProfileMenuItem[] = [
-    { id: 'personal', title: 'Personal Details', icon: 'person-outline', onPress: () => {} },
-    { id: 'bank', title: 'Bank Accounts', icon: 'card-outline', onPress: () => {} },
-    { id: 'documents', title: 'Documents', icon: 'document-outline', onPress: () => {} },
-    { id: 'security', title: 'Security & Privacy', icon: 'shield-checkmark-outline', onPress: () => {} },
-    { id: 'notifications', title: 'Notifications', icon: 'notifications-outline', onPress: () => {} },
-    { id: 'help', title: 'Help & Support', icon: 'help-circle-outline', onPress: () => {} },
+    { id: 'personal', title: 'Personal Details', icon: 'person-outline', onPress: () => router.push('/(main)/profile/personal-details') },
+    { id: 'bank', title: 'Bank Accounts', icon: 'card-outline', onPress: () => router.push('/(main)/profile/bank-accounts') },
+    { id: 'documents', title: 'Documents', icon: 'document-outline', onPress: () => router.push('/(main)/profile/documents') },
+    { id: 'security', title: 'Security & Privacy', icon: 'shield-checkmark-outline', onPress: () => router.push('/(main)/profile/security-privacy') },
+    { id: 'notifications', title: 'Notifications', icon: 'notifications-outline', onPress: () => router.push('/(main)/profile/notifications') },
+    { id: 'help', title: 'Help & Support', icon: 'help-circle-outline', onPress: () => router.push('/(main)/profile/help-support') },
     { id: 'about', title: 'About Fuehrer NBFC', icon: 'information-circle-outline', onPress: () => {} },
     { id: 'logout', title: 'Logout', icon: 'log-out-outline', onPress: handleLogout, isDanger: true },
   ];
@@ -75,7 +77,7 @@ export default function ProfileScreen() {
             <Text style={styles.profileName}>{user?.name ?? 'User'}</Text>
             <Text style={styles.profilePhone}>{user?.phone ?? ''}</Text>
             <View style={styles.kycBadge}>
-              <Ionicons name="checkmark-circle" size={12} color={Colors.success} />
+              <Ionicons name="checkmark-circle" size={scale(12)} color={Colors.success} />
               <Text style={styles.kycText}>KYC Verified</Text>
             </View>
           </View>
@@ -85,14 +87,17 @@ export default function ProfileScreen() {
         <View style={styles.menuCard}>
           {menuItems.map((item, index) => (
             <React.Fragment key={item.id}>
-              <TouchableOpacity
-                style={styles.menuItem}
+              <Pressable
+                style={({ pressed }) => [styles.menuItem, pressed && { backgroundColor: Colors.backgroundLight }]}
                 onPress={item.onPress}
+                android_ripple={{ color: `${Colors.primary}10`, borderless: false }}
+                accessibilityRole="button"
+                accessibilityLabel={item.title}
               >
                 <View style={[styles.menuIcon, item.isDanger && styles.menuIconDanger]}>
                   <Ionicons
                     name={item.icon}
-                    size={18}
+                    size={scale(18)}
                     color={item.isDanger ? Colors.error : Colors.textSecondary}
                   />
                 </View>
@@ -100,9 +105,9 @@ export default function ProfileScreen() {
                   {item.title}
                 </Text>
                 {!item.isDanger && (
-                  <Ionicons name="chevron-forward" size={16} color={Colors.textDisabled} />
+                  <Ionicons name="chevron-forward" size={scale(16)} color={Colors.textDisabled} />
                 )}
-              </TouchableOpacity>
+              </Pressable>
               {index < menuItems.length - 1 && <View style={styles.divider} />}
             </React.Fragment>
           ))}
@@ -135,9 +140,9 @@ const styles = StyleSheet.create({
     ...Shadow.medium,
   },
   avatarLarge: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: scale(60),
+    height: scale(60),
+    borderRadius: scale(30),
     backgroundColor: Colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
@@ -162,9 +167,9 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
   },
   menuIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: scale(36),
+    height: scale(36),
+    borderRadius: scale(18),
     backgroundColor: Colors.backgroundLight,
     alignItems: 'center',
     justifyContent: 'center',
@@ -173,7 +178,7 @@ const styles = StyleSheet.create({
   menuIconDanger: { backgroundColor: Colors.errorLight },
   menuTitle: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 14, color: Colors.textPrimary },
   menuTitleDanger: { color: Colors.error },
-  divider: { height: 1, backgroundColor: Colors.border, marginLeft: 64 },
+  divider: { height: 1, backgroundColor: Colors.border, marginLeft: 68 },
   versionText: {
     textAlign: 'center',
     fontFamily: 'Inter_400Regular',

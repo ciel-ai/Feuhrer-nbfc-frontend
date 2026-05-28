@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Pressable, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
   useSharedValue,
@@ -11,6 +11,7 @@ import Animated, {
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Badge } from '@/src/shared/components/common/Badge';
+import { scale } from '@/src/core/utils/responsive';
 
 interface LoanProductCardProps {
   title: string;
@@ -31,12 +32,16 @@ export function LoanProductCard({
   onPress,
   isComingSoon = false,
 }: LoanProductCardProps) {
+  const { width: screenWidth } = useWindowDimensions();
+  const iconCircleSize = Math.round((screenWidth - Spacing.xl * 2 - Spacing.sm) / 2 * 0.2);
+  const clampedSize = Math.max(iconCircleSize, 36);
+
   const pulseScale = useSharedValue(1);
 
   React.useEffect(() => {
     if (isComingSoon) {
       pulseScale.value = withRepeat(
-        withTiming(1.06, { duration: 1000 }),
+        withTiming(1.02, { duration: 1000 }),
         -1,
         true
       );
@@ -49,10 +54,16 @@ export function LoanProductCard({
   }));
 
   return (
-    <TouchableOpacity
-      style={[styles.card, isComingSoon && styles.cardDimmed]}
+    <Pressable
+      style={({ pressed }) => [
+        styles.card,
+        isComingSoon && styles.cardDimmed,
+        pressed && !isComingSoon && { opacity: 0.85 },
+      ]}
       onPress={onPress}
-      activeOpacity={0.8}
+      android_ripple={{ color: `${Colors.primary}10`, borderless: false }}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}${isComingSoon ? ', coming soon' : ''}`}
     >
       {isComingSoon && (
         <View style={styles.badgeContainer}>
@@ -60,13 +71,19 @@ export function LoanProductCard({
         </View>
       )}
 
-      <Animated.View style={[styles.iconCircle, { backgroundColor: iconBg }, isComingSoon && pulseStyle]}>
-        <Ionicons name={icon} size={26} color={iconColor} />
+      <Animated.View
+        style={[
+          styles.iconCircle,
+          { backgroundColor: iconBg, width: clampedSize, height: clampedSize, borderRadius: clampedSize / 2 },
+          isComingSoon && pulseStyle,
+        ]}
+      >
+        <Ionicons name={icon} size={clampedSize * 0.52} color={iconColor} />
       </Animated.View>
 
       <Text style={[styles.title, isComingSoon && styles.titleDimmed]}>{title}</Text>
       <Text style={styles.subtitle}>{subtitle}</Text>
-    </TouchableOpacity>
+    </Pressable>
   );
 }
 
@@ -79,8 +96,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'flex-start',
-    minHeight: 110,
-    ...Shadow.small,
+    minHeight: scale(110),
+    ...Shadow.medium,
   },
   cardDimmed: {
     opacity: 0.7,
@@ -92,9 +109,6 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   iconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.sm,

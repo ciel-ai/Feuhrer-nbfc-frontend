@@ -7,7 +7,6 @@ export const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
 export const PHONE_REGEX = /^[6-9]\d{9}$/;
 
 // GST number regex
-export const GST_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
 
 // Zod schemas
 export const phoneSchema = z.object({
@@ -41,28 +40,10 @@ export const loanApplicationSchema = z.object({
   purpose: z.string().min(1, 'Purpose is required'),
 });
 
-export const businessLoanSchema = z.object({
-  businessName: z.string().min(1, 'Business name is required'),
-  gstNumber: z
-    .string()
-    .optional()
-    .refine(
-      (val) => !val || GST_REGEX.test(val),
-      'Enter a valid GST number'
-    ),
-  annualTurnover: z
-    .number()
-    .min(1200000, 'Minimum annual turnover is ₹12 Lakhs'),
-  businessVintage: z
-    .number()
-    .min(2, 'Business must be at least 2 years old'),
-});
-
 export type PhoneFormData = z.infer<typeof phoneSchema>;
 export type OTPFormData = z.infer<typeof otpSchema>;
 export type PANFormData = z.infer<typeof panSchema>;
 export type LoanApplicationFormData = z.infer<typeof loanApplicationSchema>;
-export type BusinessLoanFormData = z.infer<typeof businessLoanSchema>;
 
 /**
  * Validate PAN format (without Zod)
@@ -77,3 +58,11 @@ export function isValidPAN(pan: string): boolean {
 export function isValidPhone(phone: string): boolean {
   return PHONE_REGEX.test(phone);
 }
+
+// Letters and spaces only, minimum 3 characters after trim
+export const NAME_REGEX = /^[a-zA-Z\s]+$/;
+
+export const validateName = (name: string): boolean => {
+  const trimmed = name.trim();
+  return NAME_REGEX.test(trimmed) && trimmed.length > 2;
+};

@@ -1,7 +1,6 @@
 export type LoanType =
   | 'consumer_durable'
   | 'affordable_housing'
-  | 'business_loan'
   | 'gold_loan';
 
 export type LoanStatus =
@@ -53,6 +52,22 @@ export interface ApplyLoanResponse {
   success: boolean;
   applicationId: string;
   message: string;
+}
+
+export interface LoanSummary {
+  loanId: string;
+  type: LoanType;
+  totalAmount: number;
+  disbursedAmount: number;
+  outstandingAmount: number;
+  totalEMIs: number;
+  paidEMIs: number;
+  remainingEMIs: number;
+  nextDueDate: string;
+  nextEMIAmount: number;
+  interestRate: number;
+  tenure: number;
+  status: LoanStatus;
 }
 
 export interface LoanState {

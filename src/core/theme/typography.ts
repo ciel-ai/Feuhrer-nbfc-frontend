@@ -1,4 +1,5 @@
 import { TextStyle } from 'react-native';
+import { moderateScale } from '@/src/core/utils/responsive';
 
 export const FontFamily = {
   thin: 'Inter_100Thin',
@@ -13,73 +14,73 @@ export const FontFamily = {
 } as const;
 
 export const FontSize = {
-  xs: 10,
-  sm: 12,
-  base: 14,
-  md: 16,
-  lg: 18,
-  xl: 20,
-  '2xl': 22,
-  '3xl': 24,
-  '4xl': 28,
-  '5xl': 32,
+  xs: moderateScale(10),
+  sm: moderateScale(12),
+  base: moderateScale(14),
+  md: moderateScale(16),
+  lg: moderateScale(18),
+  xl: moderateScale(20),
+  '2xl': moderateScale(22),
+  '3xl': moderateScale(24),
+  '4xl': moderateScale(28),
+  '5xl': moderateScale(32),
 } as const;
 
 export const Typography: Record<string, TextStyle> = {
   headingLarge: {
     fontFamily: FontFamily.bold,
     fontSize: FontSize['3xl'],
-    lineHeight: 32,
+    lineHeight: FontSize['3xl'] * 1.33,
   },
   headingMedium: {
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.xl,
-    lineHeight: 28,
+    lineHeight: FontSize.xl * 1.4,
   },
   headingSmall: {
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.lg,
-    lineHeight: 24,
+    lineHeight: FontSize.lg * 1.33,
   },
   bodyLarge: {
     fontFamily: FontFamily.regular,
     fontSize: FontSize.md,
-    lineHeight: 24,
+    lineHeight: FontSize.md * 1.5,
   },
   body: {
     fontFamily: FontFamily.regular,
     fontSize: FontSize.base,
-    lineHeight: 20,
+    lineHeight: FontSize.base * 1.43,
   },
   bodyMedium: {
     fontFamily: FontFamily.medium,
     fontSize: FontSize.base,
-    lineHeight: 20,
+    lineHeight: FontSize.base * 1.43,
   },
   buttonText: {
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.md,
-    lineHeight: 24,
+    lineHeight: FontSize.md * 1.5,
   },
   caption: {
     fontFamily: FontFamily.regular,
     fontSize: FontSize.sm,
-    lineHeight: 16,
+    lineHeight: FontSize.sm * 1.33,
   },
   captionMedium: {
     fontFamily: FontFamily.medium,
     fontSize: FontSize.sm,
-    lineHeight: 16,
+    lineHeight: FontSize.sm * 1.33,
   },
   tiny: {
     fontFamily: FontFamily.regular,
     fontSize: FontSize.xs,
-    lineHeight: 14,
+    lineHeight: FontSize.xs * 1.4,
   },
   label: {
     fontFamily: FontFamily.semiBold,
     fontSize: FontSize.sm,
-    lineHeight: 16,
+    lineHeight: FontSize.sm * 1.33,
     letterSpacing: 0.5,
   },
 };

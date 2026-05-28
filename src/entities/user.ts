@@ -32,3 +32,19 @@ export interface UpdateProfileRequest {
   dateOfBirth?: string;
   address?: Partial<Address>;
 }
+
+export interface PhotoUpdateResponse {
+  photoUrl: string;
+  message: string;
+}
+
+export interface ChangePhoneRequest {
+  newPhone: string;
+}
+
+export interface ChangePhoneResponse {
+  success: boolean;
+  message: string;
+  /** True when the backend requires OTP confirmation to commit the change. */
+  otpRequired: boolean;
+}

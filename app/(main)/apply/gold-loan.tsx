@@ -1,235 +1,274 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
-  Alert,
+  ScrollView,
+  Pressable,
 } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withRepeat,
-  withTiming,
-  cancelAnimation,
-} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { Colors } from '@/src/core/theme/colors';
+import { Typography } from '@/src/core/theme/typography';
+import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
-import { Badge } from '@/src/shared/components/common/Badge';
-import { Colors } from '@/src/core/theme/colors';
-import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
-import { useLoanStore } from '@/src/store/loanStore';
-import { useUserStore } from '@/src/store/userStore';
-import { useServices } from '@/src/core/services/ServiceProvider';
+import { StepItem } from '@/src/shared/components/common/StepItem';
+import { scale } from '@/src/core/utils/responsive';
 
-// Gold Loan Coming Soon Screen — No apply form, no eligibility criteria.
-// Only informational + notify me.
+const HIGHLIGHTS = [
+  { icon: 'trending-down' as const, label: 'Low interest rate' },
+  { icon: 'flash' as const, label: 'Disbursal in 30 mins' },
+  { icon: 'document-text' as const, label: 'No income proof needed' },
+];
 
-export default function GoldLoanComingSoonScreen() {
-  const goldLoanNotifyMe = useLoanStore((s) => s.goldLoanNotifyMe);
-  const setGoldLoanNotifyMe = useLoanStore((s) => s.setGoldLoanNotifyMe);
-  const userId = useUserStore((s) => s.user?.id ?? 'usr_001');
-  const { loanService } = useServices();
-  const [isNotifyLoading, setIsNotifyLoading] = useState(false);
-  const [notifyError, setNotifyError] = useState<string | null>(null);
-  const isMountedRef = useRef(true);
+const FEATURES = [
+  { icon: 'shield-checkmark' as const, title: 'Safe & Secure', desc: 'Your gold is insured and stored in RBI-certified vaults.' },
+  { icon: 'cash' as const, title: 'Up to 75% LTV', desc: 'Get up to 75% of your gold value as loan instantly.' },
+  { icon: 'refresh-circle' as const, title: 'Flexible Repayment', desc: 'Choose EMI, interest-only, or bullet repayment plans.' },
+  { icon: 'star' as const, title: 'Competitive Rates', desc: 'Starting at 0.88% per month — one of the lowest in market.' },
+];
 
-  const pulseScale = useSharedValue(1);
-
-  useEffect(() => {
-    // Slow subtle pulse: 1.0 → 1.05 → 1.0, 2 second cycle
-    pulseScale.value = withRepeat(
-      withTiming(1.06, { duration: 1000 }),
-      -1,
-      true
-    );
-    return () => cancelAnimation(pulseScale);
-  }, [pulseScale]);
-
-  useEffect(() => {
-    return () => {
-      isMountedRef.current = false;
-    };
-  }, []);
-
-  const pulseStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: pulseScale.value }],
-  }));
-
-  const handleNotifyMe = async () => {
-    if (goldLoanNotifyMe || isNotifyLoading) return;
-
-    try {
-      setNotifyError(null);
-      setIsNotifyLoading(true);
-      // EXTERNAL_DEPENDENCY: Register for push notification via FCM when Gold Loan launches
-      await loanService.registerGoldLoanNotification(userId);
-      await setGoldLoanNotifyMe(true);
-      if (!isMountedRef.current) return;
-      Alert.alert(
-        'You\'re on the list! 🎉',
-        'We\'ll notify you when Gold Loan launches!'
-      );
-    } catch {
-      if (isMountedRef.current) {
-        setNotifyError('Could not register your interest. Please try again.');
-      }
-    } finally {
-      if (isMountedRef.current) {
-        setIsNotifyLoading(false);
-      }
-    }
-  };
-
+export default function GoldLoanLandingScreen() {
+  const insets = useSafeAreaInsets();
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       <Header title="Gold Loan" showBack />
 
-      <View style={styles.content}>
-        {/* Gold icon with pulse animation */}
-        <Animated.View style={[styles.goldIconContainer, pulseStyle]}>
-          <Text style={styles.goldEmoji}>🏅</Text>
-        </Animated.View>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+        {/* Hero section */}
+        <View style={styles.heroCard}>
+          <View style={styles.goldIconCircle}>
+            <Ionicons name="diamond" size={scale(44)} color={Colors.gold} />
+          </View>
+          <Text style={styles.heroTitle}>Instant loan against{'\n'}your gold</Text>
+          <Text style={styles.heroSubtitle}>
+            Unlock the value of your idle gold jewellery or coins — no income proof required.
+          </Text>
 
-        {/* Coming Soon heading */}
-        <Text style={styles.comingSoonTitle}>Coming Soon</Text>
+          <View style={styles.chipsRow}>
+            {HIGHLIGHTS.map((h) => (
+              <View key={h.label} style={styles.chip}>
+                <Ionicons name={h.icon} size={scale(13)} color={Colors.goldDark} />
+                <Text style={styles.chipText}>{h.label}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
 
-        <Text style={styles.subtitle}>
-          We are working hard to bring you the best gold loan experience. Stay tuned!
-        </Text>
+        {/* Rate banner */}
+        <View style={styles.rateBanner}>
+          <Ionicons name="pricetag" size={scale(15)} color={Colors.goldDark} />
+          <Text style={styles.rateBannerText}>Starting @ <Text style={styles.rateBannerBold}>0.88% per month</Text> · Up to ₹25 Lakhs</Text>
+        </View>
 
-        {/* Launching soon badge */}
-        <Badge label="Launching Soon" variant="warning" style={styles.launchBadge} />
-
-        {/* Rate teaser */}
-        <Text style={styles.rateTeaser}>Starting @ 0.88% per month</Text>
-
-        {/* What to expect */}
-        <View style={styles.teaserCard}>
-          <Text style={styles.teaserTitle}>What to expect</Text>
-          {[
-            '⚡ Instant loan against gold',
-            '🔒 Safe and secure storage',
-            '💰 Competitive interest rates',
-            '📋 Minimal documentation',
-          ].map((item) => (
-            <Text key={item} style={styles.teaserItem}>{item}</Text>
+        {/* Features */}
+        <View style={styles.featuresCard}>
+          <Text style={styles.sectionTitle}>Why choose Gold Loan?</Text>
+          {FEATURES.map((f) => (
+            <View key={f.title} style={styles.featureRow}>
+              <View style={styles.featureIcon}>
+                <Ionicons name={f.icon} size={scale(18)} color={Colors.gold} />
+              </View>
+              <View style={styles.featureContent}>
+                <Text style={styles.featureTitle}>{f.title}</Text>
+                <Text style={styles.featureDesc}>{f.desc}</Text>
+              </View>
+            </View>
           ))}
         </View>
 
-        {/* Notify Me button */}
-        <View style={styles.buttonContainer}>
-          {notifyError && <Text style={styles.errorText}>{notifyError}</Text>}
-          {goldLoanNotifyMe ? (
-            <View style={styles.notifiedBanner}>
-              <Text style={styles.notifiedText}>✅ You're on the list! We'll notify you when Gold Loan launches.</Text>
-            </View>
-          ) : (
-            <Button
-              title={isNotifyLoading ? 'Registering...' : 'Notify Me'}
-              onPress={handleNotifyMe}
-              variant="outline"
-              loading={isNotifyLoading}
-              disabled={isNotifyLoading}
-            />
-          )}
+        {/* Process steps */}
+        <View style={styles.stepsCard}>
+          <Text style={styles.sectionTitle}>How it works</Text>
+          <StepItem step={1} title="Estimate your gold value using our calculator" dotColor={Colors.goldLight} textColor={Colors.goldDark} />
+          <StepItem step={2} title="Upload KYC documents for quick verification" dotColor={Colors.goldLight} textColor={Colors.goldDark} />
+          <StepItem step={3} title="Book a branch visit for gold assessment" dotColor={Colors.goldLight} textColor={Colors.goldDark} />
+          <StepItem step={4} title="Get loan disbursed to your bank account" dotColor={Colors.goldLight} textColor={Colors.goldDark} />
         </View>
+
+        {/* Calculate link */}
+        <Pressable
+          style={({ pressed }) => [styles.calcLink, pressed && { opacity: 0.85 }]}
+          onPress={() => router.push('/(main)/apply/gold-loan-estimator')}
+          android_ripple={{ color: `${Colors.primary}15`, borderless: false }}
+          accessibilityRole="button"
+          accessibilityLabel="Calculate loan value"
+        >
+          <Ionicons name="calculator" size={scale(18)} color={Colors.primary} />
+          <Text style={styles.calcLinkText}>Calculate Loan Value</Text>
+          <Ionicons name="chevron-forward" size={scale(16)} color={Colors.primary} />
+        </Pressable>
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: insets.bottom + Spacing.md }]}>
+        <Button
+          title="Apply Now"
+          onPress={() => router.push('/(main)/apply/gold-loan-estimator')}
+        />
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  content: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: Spacing.xl,
-    paddingBottom: Spacing.xl,
-    gap: Spacing.md,
-  },
-  goldIconContainer: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
+  container: { flex: 1, backgroundColor: Colors.backgroundLight },
+  content: { padding: Spacing.md, gap: Spacing.md, paddingBottom: Spacing.lg },
+
+  heroCard: {
     backgroundColor: Colors.goldLight,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.lg,
     alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 3,
-    borderColor: Colors.comingSoonBorder,
-    marginBottom: Spacing.sm,
-  },
-  goldEmoji: {
-    fontSize: 56,
-  },
-  comingSoonTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 28,
-    color: Colors.textPrimary,
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
-    color: Colors.textSecondary,
-    textAlign: 'center',
-    lineHeight: 22,
-    maxWidth: 280,
-  },
-  launchBadge: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 6,
-  },
-  rateTeaser: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
-    color: Colors.textSecondary,
-    textAlign: 'center',
-  },
-  teaserCard: {
-    width: '100%',
-    backgroundColor: Colors.goldLight,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.md,
     borderWidth: 1,
     borderColor: Colors.comingSoonBorder,
     gap: Spacing.sm,
   },
-  teaserTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 14,
-    color: Colors.goldDark,
-    marginBottom: 4,
-  },
-  teaserItem: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 13,
-    color: Colors.textSecondary,
-  },
-  buttonContainer: {
-    width: '100%',
-    marginTop: Spacing.sm,
-  },
-  errorText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
-    color: Colors.error,
-    textAlign: 'center',
+  goldIconCircle: {
+    width: scale(80),
+    height: scale(80),
+    borderRadius: scale(40),
+    backgroundColor: Colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: Colors.comingSoonBorder,
     marginBottom: Spacing.sm,
   },
-  notifiedBanner: {
-    backgroundColor: Colors.successLight,
+  heroTitle: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 22,
+    color: Colors.goldDark,
+    textAlign: 'center',
+    lineHeight: 30,
+  },
+  heroSubtitle: {
+    ...Typography.body,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 22,
+  },
+  chipsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.sm,
+    justifyContent: 'center',
+    marginTop: Spacing.xs,
+  },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: Colors.background,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 5,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+    borderColor: Colors.comingSoonBorder,
+  },
+  chipText: {
+    fontFamily: 'Inter_500Medium',
+    fontSize: 11,
+    color: Colors.goldDark,
+  },
+
+  rateBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: Colors.goldLight,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderWidth: 1,
+    borderColor: Colors.comingSoonBorder,
+  },
+  rateBannerText: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 13,
+    color: Colors.goldDark,
+  },
+  rateBannerBold: {
+    fontFamily: 'Inter_700Bold',
+    color: Colors.goldDark,
+  },
+
+  featuresCard: {
+    backgroundColor: Colors.background,
     borderRadius: BorderRadius.lg,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.success,
+    borderColor: Colors.border,
+    gap: Spacing.md,
+    ...Shadow.small,
   },
-  notifiedText: {
-    fontFamily: 'Inter_500Medium',
+  sectionTitle: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 15,
+    color: Colors.textPrimary,
+    marginBottom: Spacing.xs,
+  },
+  featureRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.md,
+  },
+  featureIcon: {
+    width: scale(36),
+    height: scale(36),
+    borderRadius: scale(18),
+    backgroundColor: Colors.goldLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  featureContent: { flex: 1 },
+  featureTitle: {
+    fontFamily: 'Inter_600SemiBold',
     fontSize: 13,
-    color: Colors.success,
-    textAlign: 'center',
-    lineHeight: 18,
+    color: Colors.textPrimary,
+    marginBottom: 2,
+  },
+  featureDesc: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    color: Colors.textSecondary,
+    lineHeight: 17,
+  },
+
+  stepsCard: {
+    backgroundColor: Colors.background,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.md,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    gap: Spacing.sm,
+    ...Shadow.small,
+  },
+
+  calcLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    backgroundColor: Colors.primaryLight,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.md,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  calcLinkText: {
+    flex: 1,
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 14,
+    color: Colors.primary,
+  },
+
+  footer: {
+    padding: Spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+    backgroundColor: Colors.background,
   },
 });

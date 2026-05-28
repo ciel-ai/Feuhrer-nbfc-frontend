@@ -4,14 +4,12 @@ import {
   Text,
   TextInput,
   StyleSheet,
-  SafeAreaView,
-  TouchableOpacity,
-  Linking,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,9 +20,9 @@ import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
 import { phoneSchema, PhoneFormData } from '@/src/core/utils/validators';
 import { sanitizeInput } from '@/src/core/utils/formatters';
-import { TERMS_URL, PRIVACY_URL } from '@/src/core/utils/constants';
 import { useUserStore } from '@/src/store/userStore';
 import { useServices } from '@/src/core/services/ServiceProvider';
+import { scale } from '@/src/core/utils/responsive';
 
 export default function LoginScreen() {
   const [isLoading, setIsLoading] = useState(false);
@@ -38,7 +36,7 @@ export default function LoginScreen() {
     formState: { errors, isValid },
   } = useForm<PhoneFormData>({
     resolver: zodResolver(phoneSchema),
-    mode: 'onBlur',
+    mode: 'onChange',
     defaultValues: { phone: '' },
   });
 
@@ -106,12 +104,13 @@ export default function LoginScreen() {
                     maxLength={10}
                     textContentType="telephoneNumber"
                     autoComplete="tel"
+                    accessibilityLabel="Phone number input"
                   />
                 </View>
               )}
             />
             {errors.phone ? (
-              <Text style={styles.errorText}>{errors.phone.message}</Text>
+              <Text style={styles.errorText} accessibilityLiveRegion="polite">{errors.phone.message}</Text>
             ) : (
               <Text style={styles.hintText}>We will send an OTP to this number</Text>
             )}
@@ -125,16 +124,6 @@ export default function LoginScreen() {
             disabled={!isValid}
             loading={isLoading}
           />
-          <Text style={styles.termsText}>
-            By continuing, you agree to our{' '}
-            <Text style={styles.termsLink} onPress={() => Linking.openURL(TERMS_URL)}>
-              Terms
-            </Text>
-            {' & '}
-            <Text style={styles.termsLink} onPress={() => Linking.openURL(PRIVACY_URL)}>
-              Privacy Policy
-            </Text>
-          </Text>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -174,7 +163,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Colors.border,
     borderRadius: BorderRadius.md,
-    height: 52,
+    height: scale(52),
     overflow: 'hidden',
   },
   inputRowError: {
@@ -217,16 +206,5 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     gap: Spacing.md,
     alignItems: 'center',
-  },
-  termsText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
-    color: Colors.textSecondary,
-    textAlign: 'center',
-    lineHeight: 18,
-  },
-  termsLink: {
-    color: Colors.primary,
-    fontFamily: 'Inter_500Medium',
   },
 });

@@ -19,7 +19,17 @@ export const SECURE_STORE_KEYS = {
   USER: 'nbfc_user',
   GOLD_LOAN_NOTIFY: 'nbfc_gold_loan_notify',
   USER_ROLE: 'nbfc_user_role',
+  ONBOARDING_DONE: 'nbfc_onboarding_done',
+  MPIN: 'nbfc_mpin',
+  // Per-install random UUID used as the MPIN hash salt.
+  // Generated once on first setMpin; lives for the lifetime of the install.
+  MPIN_SALT: 'nbfc_mpin_salt',
+  // Persisted failed-attempt counter (string-encoded integer).
+  // Survives app restarts — never reset except on correct PIN or re-login.
+  MPIN_ATTEMPTS: 'nbfc_mpin_attempts',
 } as const;
+
+export const MPIN_LENGTH = 4;
 
 // OTP Configuration
 export const OTP_LENGTH = 6;
@@ -29,7 +39,6 @@ export const OTP_RESEND_TIMER = 30; // seconds
 export const LOAN_TYPES = {
   CONSUMER_DURABLE: 'consumer_durable',
   AFFORDABLE_HOUSING: 'affordable_housing',
-  BUSINESS_LOAN: 'business_loan',
   GOLD_LOAN: 'gold_loan',
 } as const;
 

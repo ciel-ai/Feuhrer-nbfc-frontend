@@ -5,10 +5,12 @@ import Animated, {
   useAnimatedStyle,
   withRepeat,
   withTiming,
+  withSequence,
   Easing,
   cancelAnimation,
 } from 'react-native-reanimated';
 import { Colors } from '@/src/core/theme/colors';
+import { scale } from '@/src/core/utils/responsive';
 
 interface LoadingSpinnerProps {
   size?: number;
@@ -17,11 +19,12 @@ interface LoadingSpinnerProps {
 }
 
 export function LoadingSpinner({
-  size = 48,
+  size = scale(48),
   color = Colors.primary,
-  thickness = 4,
+  thickness = scale(4),
 }: LoadingSpinnerProps) {
   const rotation = useSharedValue(0);
+  const opacity = useSharedValue(1);
 
   useEffect(() => {
     rotation.value = withRepeat(
@@ -29,20 +32,29 @@ export function LoadingSpinner({
       -1,
       false
     );
+    opacity.value = withRepeat(
+      withSequence(
+        withTiming(0.7, { duration: 450, easing: Easing.inOut(Easing.ease) }),
+        withTiming(1, { duration: 450, easing: Easing.inOut(Easing.ease) })
+      ),
+      -1,
+      false
+    );
     return () => {
       cancelAnimation(rotation);
+      cancelAnimation(opacity);
     };
-  }, [rotation]);
+  }, [rotation, opacity]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${rotation.value}deg` }],
+    opacity: opacity.value,
   }));
 
   return (
     <View style={[styles.container, { width: size, height: size }]}>
       <Animated.View
         style={[
-          styles.spinner,
           animatedStyle,
           {
             width: size,
@@ -65,5 +77,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  spinner: {},
 });

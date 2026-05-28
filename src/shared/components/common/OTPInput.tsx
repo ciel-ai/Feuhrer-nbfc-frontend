@@ -1,6 +1,5 @@
 import React, { useRef, useCallback, useEffect } from 'react';
 import {
-  View,
   TextInput,
   StyleSheet,
   NativeSyntheticEvent,
@@ -16,6 +15,7 @@ import { Colors } from '@/src/core/theme/colors';
 import { Typography } from '@/src/core/theme/typography';
 import { BorderRadius } from '@/src/core/theme/spacing';
 import { OTP_LENGTH } from '@/src/core/utils/constants';
+import { scale } from '@/src/core/utils/responsive';
 
 interface OTPInputProps {
   value: string;
@@ -34,7 +34,6 @@ export function OTPInput({
 }: OTPInputProps) {
   const inputRefs = useRef<Array<TextInput | null>>(Array(OTP_LENGTH).fill(null));
 
-  // Use a ref so handleChange always reads the latest value — avoids stale closure bug
   const valueRef = useRef(value);
   useEffect(() => {
     valueRef.current = value;
@@ -48,12 +47,12 @@ export function OTPInput({
 
   const triggerShake = useCallback(() => {
     translateX.value = withSequence(
-      withTiming(-10, { duration: 50 }),
-      withTiming(10, { duration: 50 }),
-      withTiming(-8, { duration: 50 }),
-      withTiming(8, { duration: 50 }),
-      withTiming(-4, { duration: 50 }),
-      withTiming(0, { duration: 50 })
+      withTiming(8, { duration: 40 }),
+      withTiming(-8, { duration: 40 }),
+      withTiming(8, { duration: 40 }),
+      withTiming(-8, { duration: 40 }),
+      withTiming(8, { duration: 40 }),
+      withTiming(0, { duration: 40 })
     );
   }, [translateX]);
 
@@ -63,7 +62,6 @@ export function OTPInput({
 
   const handleChange = useCallback(
     (text: string, index: number) => {
-      // Handle SMS autofill / paste — all digits arrive in one event
       if (text.length > 1) {
         const cleaned = text.replace(/\D/g, '').slice(0, OTP_LENGTH);
         onChange(cleaned);
@@ -76,15 +74,12 @@ export function OTPInput({
         return;
       }
 
-      // Single digit — read latest value from ref to avoid stale closure
       const digit = text.replace(/\D/g, '');
       const current = valueRef.current;
       const chars = current.split('');
 
-      // Fill or clear this slot
       chars[index] = digit;
 
-      // Build the new value, dropping undefined slots
       const newValue = chars.slice(0, OTP_LENGTH).join('');
       onChange(newValue);
 
@@ -150,6 +145,8 @@ export function OTPInput({
             autoComplete="one-time-code"
             selectTextOnFocus
             editable={!disabled}
+            accessibilityRole="text"
+            accessibilityLabel={`OTP digit ${i + 1} of ${OTP_LENGTH}`}
           />
         );
       })}
@@ -157,15 +154,17 @@ export function OTPInput({
   );
 }
 
+const BOX_SIZE = scale(48);
+
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: 8,
+    gap: scale(8),
   },
   box: {
-    width: 48,
-    height: 52,
+    width: BOX_SIZE,
+    height: BOX_SIZE * 1.08,
     borderWidth: 1.5,
     borderColor: Colors.border,
     borderRadius: BorderRadius.md,
@@ -179,11 +178,16 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
   },
   boxFocused: {
-    borderColor: Colors.primary,
-    borderWidth: 2,
+    borderColor: 'transparent',
+    borderBottomColor: Colors.primary,
+    borderBottomWidth: 2,
+    borderRadius: 0,
+    backgroundColor: Colors.backgroundLight,
   },
   boxError: {
     borderColor: Colors.error,
+    borderWidth: 1.5,
+    borderRadius: BorderRadius.md,
     backgroundColor: Colors.errorLight,
   },
   boxDisabled: {

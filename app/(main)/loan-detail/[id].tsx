@@ -3,11 +3,12 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   Alert,
+  Pressable,
 } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
@@ -18,8 +19,10 @@ import { ErrorView } from '@/src/shared/components/common/ErrorView';
 import { formatCurrency, formatDate } from '@/src/core/utils/formatters';
 import { useServices } from '@/src/core/services/ServiceProvider';
 import type { Loan, EMISchedule } from '@/src/entities/loan';
+import { useScreenGuard } from '@/src/shared/hooks/useScreenGuard';
 
 export default function LoanDetailScreen() {
+  useScreenGuard();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [loan, setLoan] = useState<Loan | null>(null);
   const [emiSchedule, setEMISchedule] = useState<EMISchedule[]>([]);
@@ -102,6 +105,13 @@ export default function LoanDetailScreen() {
     );
   }
 
+  const loanTypeLabel =
+    loan.type === 'gold_loan'
+      ? 'Gold Loan'
+      : loan.type === 'affordable_housing'
+        ? 'Affordable Housing Loan'
+        : 'Consumer Durable Loan';
+
   return (
     <SafeAreaView style={styles.container}>
       <Header title="Loan Details" showBack />
@@ -111,6 +121,10 @@ export default function LoanDetailScreen() {
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>LOAN ID</Text>
             <Text style={styles.summaryValue}>#{loan.id.toUpperCase()}</Text>
+          </View>
+          <View style={styles.summaryRow}>
+            <Text style={styles.summaryLabel}>LOAN TYPE</Text>
+            <Text style={styles.summaryValue}>{loanTypeLabel}</Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>AMOUNT</Text>
@@ -152,10 +166,140 @@ export default function LoanDetailScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Button
-          title="Pay EMI Now"
-          onPress={() => Alert.alert('Payment', 'Redirecting to payment gateway...')}
-        />
+        {loan.status === 'closed' && (
+          <Button
+            title="Download NOC"
+            onPress={() =>
+              router.push({ pathname: '/(main)/loan-detail/noc', params: { id: loan.id } })
+            }
+          />
+        )}
+
+        <View style={styles.actionRow}>
+          <Pressable
+            style={styles.actionBtn}
+            onPress={() =>
+              router.push({ pathname: '/(main)/loan-detail/emi-schedule', params: { id: loan.id } })
+            }
+            accessibilityRole="button"
+            accessibilityLabel="View EMI Schedule"
+          >
+            <Ionicons name="calendar-outline" size={20} color={Colors.primary} />
+            <Text style={styles.actionBtnText}>EMI Schedule</Text>
+          </Pressable>
+
+          <Pressable
+            style={styles.actionBtn}
+            onPress={() =>
+              router.push({ pathname: '/(main)/loan-detail/status', params: { id: loan.id } })
+            }
+            accessibilityRole="button"
+            accessibilityLabel="Loan Status"
+          >
+            <Ionicons name="list-outline" size={20} color={Colors.primary} />
+            <Text style={styles.actionBtnText}>Loan Status</Text>
+          </Pressable>
+        </View>
+
+        {loan.type === 'gold_loan' && (
+          <View style={styles.actionRow}>
+            <Pressable
+              style={styles.actionBtn}
+              onPress={() =>
+                router.push({ pathname: '/(main)/loan-detail/gold-monitoring', params: { id: loan.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Gold Price Monitoring"
+            >
+              <Ionicons name="analytics-outline" size={20} color={Colors.primary} />
+              <Text style={styles.actionBtnText}>Gold LTV</Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.actionBtn}
+              onPress={() =>
+                router.push({ pathname: '/(main)/loan-detail/gold-closure', params: { id: loan.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Gold Loan Closure"
+            >
+              <Ionicons name="lock-open-outline" size={20} color={Colors.primary} />
+              <Text style={styles.actionBtnText}>Closure</Text>
+            </Pressable>
+          </View>
+        )}
+
+        {loan.type === 'consumer_durable' && loan.status !== 'closed' && (
+          <View style={styles.actionRow}>
+            <Pressable
+              style={styles.actionBtn}
+              onPress={() =>
+                router.push({ pathname: '/(main)/loan-detail/overdue-management', params: { loanId: loan.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Overdue Management"
+            >
+              <Ionicons name="warning-outline" size={20} color={Colors.primary} />
+              <Text style={styles.actionBtnText}>Overdue</Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.actionBtn}
+              onPress={() =>
+                router.push({ pathname: '/(main)/loan-detail/cdl-closure', params: { id: loan.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Close Loan"
+            >
+              <Ionicons name="lock-open-outline" size={20} color={Colors.primary} />
+              <Text style={styles.actionBtnText}>Closure</Text>
+            </Pressable>
+          </View>
+        )}
+
+        {loan.type === 'affordable_housing' && loan.status !== 'closed' && (
+          <View style={styles.actionRow}>
+            <Pressable
+              style={styles.actionBtn}
+              onPress={() =>
+                router.push({ pathname: '/(main)/loan-detail/housing-prepayment', params: { id: loan.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Partial Prepayment"
+            >
+              <Ionicons name="cash-outline" size={20} color={Colors.primary} />
+              <Text style={styles.actionBtnText}>Prepay</Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.actionBtn}
+              onPress={() =>
+                router.push({ pathname: '/(main)/loan-detail/housing-closure', params: { id: loan.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Close Loan"
+            >
+              <Ionicons name="lock-open-outline" size={20} color={Colors.primary} />
+              <Text style={styles.actionBtnText}>Closure</Text>
+            </Pressable>
+          </View>
+        )}
+
+        {loan.status !== 'closed' && (
+          <Button
+            title="Pay EMI"
+            onPress={() =>
+              router.push({
+                pathname: '/(main)/loan-detail/pay-emi',
+                params: {
+                  loanId: loan.id,
+                  amount: String(loan.emi),
+                  dueDate: loan.nextDueDate,
+                },
+              })
+            }
+          />
+        )}
       </View>
     </SafeAreaView>
   );
@@ -217,5 +361,27 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     borderTopWidth: 1,
     borderTopColor: Colors.border,
+    gap: Spacing.sm,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: Spacing.sm,
+  },
+  actionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: Spacing.sm,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1.5,
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primaryLight,
+  },
+  actionBtnText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 13,
+    color: Colors.primary,
   },
 });

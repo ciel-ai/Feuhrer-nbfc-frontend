@@ -3,14 +3,15 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
-  TouchableOpacity,
+  Pressable,
   Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  BackHandler,
 } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Colors } from '@/src/core/theme/colors';
 import { Typography } from '@/src/core/theme/typography';
 import { Spacing } from '@/src/core/theme/spacing';
@@ -29,19 +30,20 @@ import { MOCK_OTP } from '@/src/core/utils/constants';
 export default function VerifyOTPScreen() {
   const { phone } = useLocalSearchParams<{ phone: string }>();
 
+  const OTP_SESSION_TIMEOUT = 300; // 5 minutes in seconds
+
   const [otp, setOtp] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [attemptsLeft, setAttemptsLeft] = useState(3);
+  const [sessionSecondsLeft, setSessionSecondsLeft] = useState(OTP_SESSION_TIMEOUT);
   const isMountedRef = useRef(true);
 
   const login = useAuthStore((s) => s.login);
   const setUser = useUserStore((s) => s.setUser);
   const role = useUserStore((s) => s.role) ?? 'customer';
-
-  // kycStore: if the backend says KYC is already complete we mark it locally.
   const setEngineState = useKycStore((s) => s.setEngineState);
 
   const { secondsLeft, canResend, restart } = useOTPTimer();
@@ -53,12 +55,49 @@ export default function VerifyOTPScreen() {
     };
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        Alert.alert(
+          'Cancel Verification?',
+          'Going back will cancel your OTP session.',
+          [
+            { text: 'Stay', style: 'cancel' },
+            { text: 'Go Back', onPress: () => router.back() },
+          ]
+        );
+        return true;
+      });
+      return () => subscription.remove();
+    }, [])
+  );
+
   useEffect(() => {
     if (!phone) {
       Alert.alert('Error', 'Phone number missing');
       router.replace('/(auth)/login');
     }
   }, [phone]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSessionSecondsLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          setOtp('');
+          setHasError(false);
+          setErrorMessage(null);
+          Alert.alert('Session Expired', 'OTP session timed out. Please request a new code.', [
+            { text: 'OK', onPress: () => router.replace('/(auth)/login') },
+          ]);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const handleVerify = useCallback(
     async (otpValue: string) => {
@@ -72,22 +111,15 @@ export default function VerifyOTPScreen() {
         const result = await authService.verifyOTP({ phone, otp: otpValue });
         if (!isMountedRef.current) return;
 
-        // Persist user + tokens.
         await setUser(result.user);
         await login(result.accessToken, result.refreshToken);
         if (!isMountedRef.current) return;
 
-        // ---------------------------------------------------------------------------
-        // Deferred KYC: we NEVER block the user here.
-        // If the backend tells us KYC is already complete we record it so the
-        // KycGuard won't interrupt them later.  Either way they go straight to home.
-        // ---------------------------------------------------------------------------
         if (result.kycComplete) {
           setEngineState({ currentStep: KycStep.COMPLETED, status: KycStatus.COMPLETED });
         }
-        // No else: KycStep.IDLE is the default — the KycGuard handles the rest.
 
-        router.replace('/(main)/(tabs)/home');
+        router.replace('/(auth)/otp-success');
       } catch (err: any) {
         if (!isMountedRef.current) return;
         const code = err?.code;
@@ -133,6 +165,7 @@ export default function VerifyOTPScreen() {
       setOtp('');
       setHasError(false);
       setAttemptsLeft(3);
+      setSessionSecondsLeft(OTP_SESSION_TIMEOUT);
     } catch (err: any) {
       if (isMountedRef.current) {
         setErrorMessage(err?.message || 'Failed to resend OTP');
@@ -168,7 +201,15 @@ export default function VerifyOTPScreen() {
             OTP sent to +91 {maskedPhone}
           </Text>
 
-          {/* Dev helper — stripped from production bundles via __DEV__ */}
+          <View style={styles.sessionTimerRow}>
+            <Text style={[
+              styles.sessionTimerText,
+              sessionSecondsLeft <= 60 && styles.sessionTimerWarning,
+            ]}>
+              Session expires in {formatCountdown(sessionSecondsLeft)}
+            </Text>
+          </View>
+
           {__DEV__ && Boolean(MOCK_OTP) && (
             <View style={styles.devHint}>
               <Text style={styles.devHintText}>Dev OTP: {MOCK_OTP}</Text>
@@ -186,22 +227,27 @@ export default function VerifyOTPScreen() {
           </View>
 
           {hasError && attemptsLeft > 0 && (
-            <Text style={styles.errorText}>
+            <Text style={styles.errorText} accessibilityLiveRegion="polite">
               Incorrect OTP. {attemptsLeft} attempt
               {attemptsLeft !== 1 ? 's' : ''} remaining.
             </Text>
           )}
           {errorMessage && !hasError && (
-            <Text style={styles.errorText}>{errorMessage}</Text>
+            <Text style={styles.errorText} accessibilityLiveRegion="polite">{errorMessage}</Text>
           )}
 
           <View style={styles.timerRow}>
             {canResend ? (
-              <TouchableOpacity onPress={handleResend} disabled={resendLoading}>
+              <Pressable
+                onPress={handleResend}
+                disabled={resendLoading}
+                accessibilityRole="button"
+                accessibilityLabel="Resend OTP"
+              >
                 <Text style={styles.resendActive}>
                   {resendLoading ? 'Sending...' : 'Resend OTP'}
                 </Text>
-              </TouchableOpacity>
+              </Pressable>
             ) : (
               <Text style={styles.timerText}>
                 Resend OTP in {formatCountdown(secondsLeft)}
@@ -218,9 +264,14 @@ export default function VerifyOTPScreen() {
             loading={isLoading}
           />
 
-          <TouchableOpacity onPress={() => router.back()} style={styles.changeNumber}>
+          <Pressable
+            onPress={() => router.back()}
+            style={styles.changeNumber}
+            accessibilityRole="button"
+            accessibilityLabel="Change mobile number"
+          >
             <Text style={styles.changeNumberText}>Change mobile number</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -274,6 +325,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.md,
   },
-  changeNumber: { padding: Spacing.sm },
+  changeNumber: { padding: Spacing.sm, minHeight: 48, minWidth: 48, alignItems: 'center', justifyContent: 'center' },
   changeNumberText: { ...Typography.bodyMedium, color: Colors.primary },
+  sessionTimerRow: { alignItems: 'center', marginBottom: Spacing.md },
+  sessionTimerText: { ...Typography.caption, color: Colors.textSecondary },
+  sessionTimerWarning: { color: Colors.error },
 });

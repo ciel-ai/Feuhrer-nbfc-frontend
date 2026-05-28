@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import {
-  TouchableOpacity,
+  Pressable,
   Text,
   StyleSheet,
   ActivityIndicator,
@@ -12,9 +12,11 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from 'react-native-reanimated';
+import * as Haptics from 'expo-haptics';
 import { Colors } from '@/src/core/theme/colors';
 import { Typography } from '@/src/core/theme/typography';
 import { BorderRadius } from '@/src/core/theme/spacing';
+import { scale } from '@/src/core/utils/responsive';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
 
@@ -29,7 +31,8 @@ interface ButtonProps {
   fullWidth?: boolean;
 }
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+const SPRING_CONFIG = { damping: 15, stiffness: 300, mass: 0.8 };
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export function Button({
   title,
@@ -41,19 +44,16 @@ export function Button({
   textStyle,
   fullWidth = true,
 }: ButtonProps) {
-  const scale = useSharedValue(1);
+  const pressed = useSharedValue(1);
+
+  const handlePress = useCallback(() => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    onPress();
+  }, [onPress]);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
+    transform: [{ scale: pressed.value }],
   }));
-
-  const handlePressIn = () => {
-    scale.value = withSpring(0.97, { damping: 15, stiffness: 300 });
-  };
-
-  const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
-  };
 
   const isDisabled = disabled || loading;
 
@@ -77,13 +77,20 @@ export function Button({
   ];
 
   return (
-    <AnimatedTouchable
+    <AnimatedPressable
       style={[animatedStyle, containerStyle]}
-      onPress={onPress}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
+      onPress={handlePress}
+      onPressIn={() => { pressed.value = withSpring(0.96, SPRING_CONFIG); }}
+      onPressOut={() => { pressed.value = withSpring(1, SPRING_CONFIG); }}
       disabled={isDisabled}
-      activeOpacity={0.9}
+      android_ripple={
+        variant === 'primary'
+          ? { color: 'rgba(255,255,255,0.15)', borderless: false }
+          : { color: `${Colors.primary}20`, borderless: false }
+      }
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
     >
       {loading ? (
         <ActivityIndicator
@@ -93,13 +100,13 @@ export function Button({
       ) : (
         <Text style={labelStyle}>{title}</Text>
       )}
-    </AnimatedTouchable>
+    </AnimatedPressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    height: 56,
+    height: scale(56),
     borderRadius: BorderRadius.lg,
     alignItems: 'center',
     justifyContent: 'center',
