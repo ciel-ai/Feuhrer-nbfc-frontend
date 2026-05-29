@@ -309,8 +309,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
     textAlign: 'center',
   },

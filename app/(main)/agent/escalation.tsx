@@ -24,6 +24,7 @@ import { AgentSection } from '@/src/features/agent/components/AgentSection';
 import { ReviewDetailRow } from '@/src/features/agent/components/ReviewDetailRow';
 import { InfoBanner } from '@/src/features/agent/components/InfoBanner';
 import { Button } from '@/src/shared/components/common/Button';
+import { useServices } from '@/src/core/services/ServiceProvider';
 
 type Recipient = 'senior' | 'legal';
 
@@ -87,12 +88,16 @@ export default function EscalationScreen() {
     setShowConfirm(true);
   };
 
-  const handleConfirm = () => {
-    const target = RECIPIENTS.find((r) => r.id === recipient)?.title;
+  const { agentService } = useServices();
+
+  const handleConfirm = async () => {
     setShowConfirm(false);
-    Alert.alert('Escalation submitted', `${MOCK_ACCOUNT.name} forwarded to ${target}.`, [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+    try {
+      const res = await agentService.escalateCase(MOCK_ACCOUNT.loanId, recipient, notes.trim());
+      Alert.alert('Escalation submitted', res.message, [{ text: 'OK', onPress: () => router.back() }]);
+    } catch {
+      Alert.alert('Escalation failed', 'Could not submit the escalation. Please try again.');
+    }
   };
 
   const recipientTitle = RECIPIENTS.find((r) => r.id === recipient)?.title ?? '';

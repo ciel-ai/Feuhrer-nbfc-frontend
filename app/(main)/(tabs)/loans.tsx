@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   View,
   Text,
@@ -84,7 +85,7 @@ export default function LoansScreen() {
               <Pressable
                 key={loan.id}
                 style={({ pressed }) => [styles.loanCard, pressed && { opacity: 0.85 }]}
-                onPress={() => router.push(`/(main)/loan-detail/${loan.id}`)}
+                onPress={() => router.push({ pathname: '/(main)/loan-detail/[id]', params: { id: loan.id } })}
                 android_ripple={{ color: `${Colors.primary}10`, borderless: false }}
                 accessibilityRole="button"
                 accessibilityLabel={`View loan ${loan.id}`}
@@ -158,15 +159,15 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   headerTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.textPrimary,
   },
   content: { padding: Spacing.xl },
   section: { marginBottom: Spacing.xl },
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 16,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.md,
     color: Colors.textPrimary,
     marginBottom: Spacing.md,
   },
@@ -185,12 +186,12 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   loanType: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
   },
   loanId: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 11,
     color: Colors.textSecondary,
   },
@@ -206,11 +207,11 @@ const styles = StyleSheet.create({
     borderColor: `${Colors.success}33`,
   },
   statusDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Colors.success },
-  statusText: { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: Colors.success },
+  statusText: { fontFamily: FontFamily.semiBold, fontSize: 11, color: Colors.success },
   loanDetails: { flexDirection: 'row', justifyContent: 'space-between' },
   loanDetail: { alignItems: 'center' },
-  detailLabel: { fontFamily: 'Inter_400Regular', fontSize: 11, color: Colors.textSecondary, marginBottom: 2 },
-  detailValue: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textPrimary },
+  detailLabel: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textSecondary, marginBottom: 2 },
+  detailValue: { fontFamily: FontFamily.semiBold, fontSize: 13, color: Colors.textPrimary },
   productRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -232,8 +233,8 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
   },
   productContent: { flex: 1 },
-  productTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: Colors.textPrimary, marginBottom: 2 },
-  productDesc: { fontFamily: 'Inter_400Regular', fontSize: 12, color: Colors.textSecondary },
+  productTitle: { fontFamily: FontFamily.semiBold, fontSize: FontSize.base, color: Colors.textPrimary, marginBottom: 2 },
+  productDesc: { fontFamily: FontFamily.regular, fontSize: FontSize.sm, color: Colors.textSecondary },
   productRate: { alignItems: 'flex-end', gap: 2 },
-  productRateText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: Colors.primary },
+  productRateText: { fontFamily: FontFamily.semiBold, fontSize: FontSize.sm, color: Colors.primary },
 });

@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   content: { padding: Spacing.md, gap: Spacing.md },
   heroSection: { alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.md },
   heroCircle: { width: CIRCLE, height: CIRCLE, borderRadius: CIRCLE / 2, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' },
-  heroTitle: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.primary, textAlign: 'center' },
+  heroTitle: { fontFamily: FontFamily.bold, fontSize: FontSize.lg, color: Colors.primary, textAlign: 'center' },
   heroSubtitle: { ...Typography.body, color: Colors.textSecondary, textAlign: 'center', lineHeight: 20, maxWidth: 320 },
   card: { backgroundColor: Colors.background, borderRadius: BorderRadius.lg, padding: Spacing.md, borderWidth: 1, borderColor: Colors.border, ...Shadow.small },
   cardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

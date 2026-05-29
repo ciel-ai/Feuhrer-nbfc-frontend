@@ -23,6 +23,7 @@ import { ProgressChips } from '@/src/features/agent/components/ProgressChips';
 import { DatePickerField } from '@/src/features/agent/components/DatePickerField';
 import { ImageViewerModal } from '@/src/features/agent/components/ImageViewerModal';
 import { Button } from '@/src/shared/components/common/Button';
+import { useServices } from '@/src/core/services/ServiceProvider';
 
 const STEPS = [
   { label: 'Identity' },
@@ -58,12 +59,15 @@ export default function GoldAppraisalScreen() {
   const [viewerUri, setViewerUri] = useState<string | null>(null);
   const [valuationDate, setValuationDate] = useState<Date | null>(new Date());
 
-  const onConfirm = () => {
-    Alert.alert(
-      'Appraisal confirmed',
-      `Gold appraisal saved for ${MOCK_GOLD.applicant.name}.`,
-      [{ text: 'OK', onPress: () => router.back() }],
-    );
+  const { agentService } = useServices();
+
+  const onConfirm = async () => {
+    try {
+      const res = await agentService.confirmGoldAppraisal(MOCK_GOLD.applicant.appId);
+      Alert.alert('Appraisal confirmed', res.message, [{ text: 'OK', onPress: () => router.back() }]);
+    } catch {
+      Alert.alert('Action failed', 'Could not confirm the appraisal. Please try again.');
+    }
   };
 
   const handleCapturePhoto = async (slotIdx: number) => {

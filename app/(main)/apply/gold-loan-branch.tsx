@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -222,14 +222,14 @@ export default function GoldLoanBranchScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.backgroundLight },
   content: { padding: Spacing.md, gap: Spacing.md, paddingBottom: Spacing.lg },
-  pageTitle: { fontFamily: 'Inter_700Bold', fontSize: 20, color: Colors.primary },
+  pageTitle: { fontFamily: FontFamily.bold, fontSize: FontSize.xl, color: Colors.primary },
   pageSubtitle: { ...Typography.body, color: Colors.textSecondary },
   warningBanner: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.sm, backgroundColor: Colors.goldLight, borderRadius: BorderRadius.md, padding: Spacing.md, borderWidth: 1, borderColor: Colors.comingSoonBorder },
-  warningText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, color: Colors.goldDark, lineHeight: 18 },
+  warningText: { flex: 1, fontFamily: FontFamily.regular, fontSize: 13, color: Colors.goldDark, lineHeight: 18 },
   mapPlaceholder: { height: 140, backgroundColor: Colors.backgroundLight, borderRadius: BorderRadius.lg, borderWidth: 1, borderColor: Colors.border, alignItems: 'center', justifyContent: 'center', gap: 4 },
-  mapText: { fontFamily: 'Inter_500Medium', fontSize: 14, color: Colors.textSecondary },
+  mapText: { fontFamily: FontFamily.medium, fontSize: FontSize.base, color: Colors.textSecondary },
   mapSub: { ...Typography.caption, color: Colors.textDisabled },
-  sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 15, color: Colors.textPrimary },
+  sectionTitle: { fontFamily: FontFamily.bold, fontSize: 15, color: Colors.textPrimary },
   loadingBranches: { padding: Spacing.xl, alignItems: 'center' },
   branchCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.background, borderRadius: BorderRadius.lg, padding: Spacing.md, borderWidth: 1.5, borderColor: Colors.border, gap: Spacing.sm },
   branchCardActive: { borderColor: Colors.primary, backgroundColor: Colors.primaryLight },
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   branchIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: Colors.primaryLight, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   branchIconActive: { backgroundColor: Colors.primary },
   branchInfo: { flex: 1 },
-  branchName: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textPrimary, marginBottom: 2 },
+  branchName: { fontFamily: FontFamily.semiBold, fontSize: 13, color: Colors.textPrimary, marginBottom: 2 },
   branchAddress: { ...Typography.caption, color: Colors.textSecondary, lineHeight: 16, marginBottom: 4 },
   branchMeta: { flexDirection: 'row', alignItems: 'center', gap: 3, flexWrap: 'wrap' },
   branchMetaText: { ...Typography.caption, color: Colors.textDisabled },
@@ -247,25 +247,25 @@ const styles = StyleSheet.create({
   datesRow: { gap: Spacing.sm, paddingVertical: Spacing.xs },
   dateChip: { width: 60, alignItems: 'center', paddingVertical: Spacing.sm, borderRadius: BorderRadius.md, borderWidth: 1.5, borderColor: Colors.border, backgroundColor: Colors.background },
   dateChipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  dateDay: { fontFamily: 'Inter_500Medium', fontSize: 11, color: Colors.textSecondary },
+  dateDay: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.textSecondary },
   dateDayActive: { color: Colors.textWhite },
-  dateNum: { fontFamily: 'Inter_700Bold', fontSize: 18, color: Colors.textPrimary },
+  dateNum: { fontFamily: FontFamily.bold, fontSize: FontSize.lg, color: Colors.textPrimary },
   dateNumActive: { color: Colors.textWhite },
-  dateMon: { fontFamily: 'Inter_400Regular', fontSize: 10, color: Colors.textDisabled },
+  dateMon: { fontFamily: FontFamily.regular, fontSize: FontSize.xs, color: Colors.textDisabled },
   dateMonActive: { color: Colors.textWhite },
   slotsRow: { flexDirection: 'row', gap: Spacing.sm },
   slotCard: { flex: 1, alignItems: 'center', paddingVertical: Spacing.md, gap: 4, borderRadius: BorderRadius.md, borderWidth: 1.5, borderColor: Colors.border, backgroundColor: Colors.background },
   slotCardActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  slotLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: Colors.textSecondary },
+  slotLabel: { fontFamily: FontFamily.semiBold, fontSize: FontSize.sm, color: Colors.textSecondary },
   slotLabelActive: { color: Colors.textWhite },
-  slotTime: { fontFamily: 'Inter_400Regular', fontSize: 10, color: Colors.textDisabled, textAlign: 'center' },
+  slotTime: { fontFamily: FontFamily.regular, fontSize: FontSize.xs, color: Colors.textDisabled, textAlign: 'center' },
   slotTimeActive: { color: Colors.textWhite },
   confirmCard: { backgroundColor: Colors.background, borderRadius: BorderRadius.lg, borderWidth: 1, borderColor: Colors.border, overflow: 'hidden' },
   confirmHeader: { flexDirection: 'row', alignItems: 'center', gap: 6, padding: Spacing.md, backgroundColor: Colors.primaryLight },
-  confirmHeaderText: { fontFamily: 'Inter_700Bold', fontSize: 14, color: Colors.primary },
+  confirmHeaderText: { fontFamily: FontFamily.bold, fontSize: FontSize.base, color: Colors.primary },
   confirmDivider: { height: 1, backgroundColor: Colors.border },
   confirmRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
   confirmLabel: { ...Typography.body, color: Colors.textSecondary },
-  confirmValue: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textPrimary, flex: 1, textAlign: 'right' },
+  confirmValue: { fontFamily: FontFamily.semiBold, fontSize: 13, color: Colors.textPrimary, flex: 1, textAlign: 'right' },
   footer: { padding: Spacing.md, borderTopWidth: 1, borderTopColor: Colors.border, backgroundColor: Colors.background },
 });

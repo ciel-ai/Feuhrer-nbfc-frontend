@@ -15,7 +15,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -42,7 +42,7 @@ const pb = StyleSheet.create({
   },
   track: { height: 6, backgroundColor: Colors.border, borderRadius: 3, marginBottom: 6, overflow: 'hidden' },
   fill: { height: '100%', width: '100%', backgroundColor: Colors.gold, borderRadius: 3 },
-  label: { fontFamily: 'Inter_500Medium', fontSize: 12, color: Colors.textSecondary, textAlign: 'right' },
+  label: { fontFamily: FontFamily.medium, fontSize: FontSize.sm, color: Colors.textSecondary, textAlign: 'right' },
 });
 
 function InputField({ label, value, onChangeText, placeholder, keyboardType = 'default', hint, accessibilityHint }: {
@@ -77,9 +77,9 @@ function InputField({ label, value, onChangeText, placeholder, keyboardType = 'd
 
 const fi = StyleSheet.create({
   wrapper: { marginBottom: Spacing.md },
-  label: { fontFamily: 'Inter_500Medium', fontSize: 12, color: Colors.textSecondary, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 },
-  input: { borderWidth: 1.5, borderColor: Colors.border, borderRadius: BorderRadius.md, height: 52, paddingHorizontal: Spacing.md, fontFamily: 'Inter_500Medium', fontSize: 15, color: Colors.textPrimary, backgroundColor: Colors.background },
-  hint: { fontFamily: 'Inter_400Regular', fontSize: 11, color: Colors.textDisabled, marginTop: 4 },
+  label: { fontFamily: FontFamily.medium, fontSize: FontSize.sm, color: Colors.textSecondary, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 },
+  input: { borderWidth: 1.5, borderColor: Colors.border, borderRadius: BorderRadius.md, height: 52, paddingHorizontal: Spacing.md, fontFamily: FontFamily.medium, fontSize: 15, color: Colors.textPrimary, backgroundColor: Colors.background },
+  hint: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textDisabled, marginTop: 4 },
 });
 
 function UploadField({ label, uploaded, onPress, optional }: {
@@ -138,9 +138,9 @@ const uf = StyleSheet.create({
   iconBox: { width: 44, height: 44, borderRadius: 10, backgroundColor: Colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
   iconBoxUploaded: { backgroundColor: Colors.successLight },
   info: { flex: 1 },
-  label: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textPrimary, marginBottom: 2 },
-  optional: { fontFamily: 'Inter_400Regular', fontSize: 11, color: Colors.textDisabled },
-  status: { fontFamily: 'Inter_400Regular', fontSize: 11, color: Colors.textDisabled },
+  label: { fontFamily: FontFamily.semiBold, fontSize: 13, color: Colors.textPrimary, marginBottom: 2 },
+  optional: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textDisabled },
+  status: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textDisabled },
   statusDone: { color: Colors.success },
   actions: { flexDirection: 'row', gap: 6 },
   actionBtn: { width: 32, height: 32, borderRadius: 8, backgroundColor: Colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
@@ -313,8 +313,8 @@ const styles = StyleSheet.create({
   scroll: { padding: Spacing.xl },
 
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 16,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.md,
     color: Colors.primary,
     marginBottom: 4,
   },
@@ -343,8 +343,8 @@ const styles = StyleSheet.create({
   },
   toggleText: { flex: 1 },
   toggleLabel: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
     marginBottom: 2,
   },
@@ -354,8 +354,8 @@ const styles = StyleSheet.create({
   },
 
   subLabel: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 12,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     letterSpacing: 0.5,
     textTransform: 'uppercase',
@@ -378,8 +378,8 @@ const styles = StyleSheet.create({
   },
   secureText: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.primary,
     lineHeight: 17,
   },

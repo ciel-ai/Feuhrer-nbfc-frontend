@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   Modal,
   ScrollView,
@@ -216,7 +217,7 @@ function ScrollModal({
     : Colors.disabled;
 
   return (
-    <Modal visible transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible transparent statusBarTranslucent animationType="slide" onRequestClose={onClose}>
       <View style={modal.overlay}>
         <View style={modal.sheet}>
           {/* Header */}
@@ -436,13 +437,13 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   brandName: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 26,
     color: Colors.primary,
     letterSpacing: 0.5,
   },
   brandTagline: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.textSecondary,
     letterSpacing: 4,
@@ -450,14 +451,14 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 24,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['3xl'],
     color: Colors.primary,
     marginBottom: Spacing.sm,
   },
   subtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.base,
     color: Colors.textSecondary,
     lineHeight: 22,
     marginBottom: Spacing.lg,
@@ -492,14 +493,14 @@ const styles = StyleSheet.create({
   },
   docContent: { flex: 1 },
   docTitle: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
     marginBottom: 2,
   },
   docSubtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
   },
   divider: {
@@ -525,14 +526,14 @@ const styles = StyleSheet.create({
   },
   checkboxLabel: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.base,
     color: Colors.textSecondary,
     lineHeight: 22,
   },
   checkboxLink: {
     color: Colors.primary,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
   },
 
   badges: {
@@ -547,7 +548,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   pillText: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 13,
     color: Colors.textSecondary,
   },
@@ -596,13 +597,13 @@ const modal = StyleSheet.create({
     flexShrink: 0,
   },
   headerTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
   headerSubtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
   },
   closeBtn: {
@@ -621,8 +622,8 @@ const modal = StyleSheet.create({
     paddingVertical: 7,
   },
   hintText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: '#92400e',
   },
   contentPad: {
@@ -630,7 +631,7 @@ const modal = StyleSheet.create({
     paddingBottom: Spacing.lg,
   },
   bodyText: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 13,
     color: Colors.textSecondary,
     lineHeight: 22,
@@ -646,7 +647,7 @@ const modal = StyleSheet.create({
     alignItems: 'center',
   },
   acceptBtnText: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textWhite,
   },

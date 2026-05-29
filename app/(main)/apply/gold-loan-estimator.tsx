@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -241,8 +241,8 @@ const styles = StyleSheet.create({
   content: { padding: Spacing.md, gap: Spacing.md, paddingBottom: Spacing.lg },
 
   pageTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
   },
   pageSubtitle: {
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     ...Shadow.small,
   },
   cardLabel: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.textSecondary,
     letterSpacing: 0.5,
@@ -285,13 +285,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
   },
   segmentText: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 13,
     color: Colors.textSecondary,
   },
   segmentTextActive: {
     color: Colors.textWhite,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
   },
 
   karatRow: {
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.gold,
   },
   karatText: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textSecondary,
   },
@@ -346,8 +346,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Colors.primary,
     borderRadius: BorderRadius.md,
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.textPrimary,
   },
 
@@ -367,8 +367,8 @@ const styles = StyleSheet.create({
   },
   estimateHeaderText: {
     flex: 1,
-    fontFamily: 'Inter_700Bold',
-    fontSize: 14,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.base,
     color: Colors.primary,
   },
   liveDot: {
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.success,
   },
   liveText: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.success,
   },
@@ -398,18 +398,18 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   estimateValue: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textPrimary,
   },
   estimateLabelBold: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
   },
   estimateValueBold: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 18,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.lg,
     color: Colors.primary,
   },
 

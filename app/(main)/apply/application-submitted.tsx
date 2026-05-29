@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import { View, Text, StyleSheet, TouchableOpacity, BackHandler, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
   },
-  confettiEmoji: { fontSize: 20 },
+  confettiEmoji: { fontSize: FontSize.xl },
 
   scrollView: { flex: 1 },
   content: {
@@ -267,22 +268,22 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 28,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['4xl'],
     color: Colors.primary,
     textAlign: 'center',
     lineHeight: 36,
   },
   subtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.base,
     color: Colors.textSecondary,
     textAlign: 'center',
     lineHeight: 21,
     maxWidth: 300,
   },
   highlight: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     color: Colors.primary,
   },
 
@@ -302,15 +303,15 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   refHeaderText: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   refNumber: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     letterSpacing: 1,
     marginBottom: Spacing.md,
@@ -323,12 +324,12 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   refLabel: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 13,
     color: Colors.textSecondary,
   },
   refValue: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textPrimary,
   },
@@ -348,8 +349,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gold,
   },
   statusText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.sm,
     color: Colors.goldDark,
   },
 
@@ -382,12 +383,12 @@ const styles = StyleSheet.create({
   timelineIconDone: { backgroundColor: Colors.success },
   timelineContent: { flex: 1 },
   timelineText: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 13,
     color: Colors.textDisabled,
   },
   timelineTextDone: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     color: Colors.success,
   },
   timelineLine: {
@@ -415,8 +416,8 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   homeLinkText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.primary,
   },
 
@@ -436,8 +437,8 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   debugTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 10,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xs,
     color: Colors.goldDark,
     letterSpacing: 0.8,
   },
@@ -459,7 +460,7 @@ const styles = StyleSheet.create({
   debugBtnApprove: { borderColor: Colors.success },
   debugBtnStatus: { borderColor: Colors.primary },
   debugBtnText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.sm,
   },
 });

@@ -157,8 +157,8 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     textAlign: 'center',
   },

@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
@@ -522,8 +522,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   confirmingTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
   },
   confirmingSubtitle: {
@@ -559,8 +559,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   successTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     textAlign: 'center',
   },

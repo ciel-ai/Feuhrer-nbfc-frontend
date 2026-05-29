@@ -7,7 +7,16 @@ import type {
   AgentLoanStatus,
   UpdateLoanStatusResponse,
   AgentDashboardStats,
+  AgentPendingCounters,
+  AgentReviewDecisionInput,
+  AgentActionResult,
+  GoldAuctionRecord,
+  GoldAuctionStatus,
+  LegalNoticeRecord,
+  GoldPriceAlert,
 } from '@/src/entities/agent';
+
+const ref = (prefix: string) => `${prefix}-${Date.now().toString().slice(-8)}`;
 
 const MOCK_ASSIGNED_LOANS: AgentLoan[] = [
   {
@@ -102,6 +111,136 @@ export const mockAgentService: IAgentService = {
         totalOutstanding: 1532492,
       },
       500,
+    );
+  },
+
+  // --- LOS review queues -----------------------------------------------------
+
+  async getPendingCounters(): Promise<AgentPendingCounters> {
+    // Only flagged / mandatory-review cases are counted — auto-approved and
+    // auto-rejected (AML) applications never appear here.
+    return mockDelay<AgentPendingCounters>(
+      {
+        kycReview: 5,
+        complianceReview: 2,
+        creditReview: 8,
+        goldAppraisal: 3,
+        housingReview: 4,
+        overdueFollowup: 22,
+      },
+      500,
+    );
+  },
+
+  async submitReviewDecision(input: AgentReviewDecisionInput): Promise<AgentActionResult> {
+    await mockDelay(null, 700);
+    const verb =
+      input.outcome === 'approve' ? 'approved'
+      : input.outcome === 'reject' ? 'rejected'
+      : 'returned for more documents';
+    return { success: true, message: `Application ${input.applicationId} ${verb}.` };
+  },
+
+  async confirmGoldAppraisal(applicationId: string): Promise<AgentActionResult> {
+    await mockDelay(null, 800);
+    // Locks the final loan amount and lets the LOS proceed automatically.
+    return { success: true, message: `Appraisal confirmed for ${applicationId}. LOS will proceed automatically.` };
+  },
+
+  // --- LMS recovery actions --------------------------------------------------
+
+  async logCallOutcome(loanId: string, outcome: string): Promise<AgentActionResult> {
+    await mockDelay(null, 600);
+    return { success: true, message: `Call outcome "${outcome}" saved against ${loanId}.` };
+  },
+
+  async escalateCase(loanId, recipient): Promise<AgentActionResult> {
+    await mockDelay(null, 700);
+    return { success: true, message: `${loanId} escalated to ${recipient === 'legal' ? 'legal team' : 'senior recovery officer'}.` };
+  },
+
+  async initiateGoldAuction(loanId: string): Promise<GoldAuctionRecord> {
+    return mockDelay<GoldAuctionRecord>(
+      {
+        loanId,
+        auctionId: ref('AUC'),
+        status: 'initiated',
+        daysOverdue: 92,
+        outstanding: 158607,
+        reservePrice: 172000,
+        auctionDate: null,
+        message: 'Auction initiated per RBI gold-loan guidelines (90+ days overdue).',
+      },
+      900,
+    );
+  },
+
+  async updateAuctionStatus(loanId: string, status: GoldAuctionStatus): Promise<GoldAuctionRecord> {
+    return mockDelay<GoldAuctionRecord>(
+      {
+        loanId,
+        auctionId: ref('AUC'),
+        status,
+        daysOverdue: 92,
+        outstanding: 158607,
+        reservePrice: 172000,
+        auctionDate: status === 'scheduled' || status === 'completed'
+          ? new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)
+          : null,
+        message: `Auction status updated to "${status}".`,
+      },
+      800,
+    );
+  },
+
+  async getLegalNotice(loanId: string): Promise<LegalNoticeRecord> {
+    return mockDelay<LegalNoticeRecord>(
+      {
+        loanId,
+        noticeId: ref('LGL'),
+        currentStage: 'Demand notice sent',
+        daysOverdue: 34,
+        stages: [
+          { stage: 'Case flagged (30+ days)', date: '2026-05-01', status: 'done' },
+          { stage: 'Demand notice sent', date: '2026-05-10', status: 'active' },
+          { stage: 'SARFAESI 13(2) notice', date: null, status: 'pending' },
+          { stage: 'Possession / attachment', date: null, status: 'pending' },
+        ],
+      },
+      800,
+    );
+  },
+
+  async advanceLegalNotice(loanId: string): Promise<LegalNoticeRecord> {
+    return mockDelay<LegalNoticeRecord>(
+      {
+        loanId,
+        noticeId: ref('LGL'),
+        currentStage: 'SARFAESI 13(2) notice',
+        daysOverdue: 34,
+        stages: [
+          { stage: 'Case flagged (30+ days)', date: '2026-05-01', status: 'done' },
+          { stage: 'Demand notice sent', date: '2026-05-10', status: 'done' },
+          { stage: 'SARFAESI 13(2) notice', date: new Date().toISOString().slice(0, 10), status: 'active' },
+          { stage: 'Possession / attachment', date: null, status: 'pending' },
+        ],
+      },
+      800,
+    );
+  },
+
+  async getGoldPriceAlert(loanId: string): Promise<GoldPriceAlert> {
+    return mockDelay<GoldPriceAlert>(
+      {
+        loanId,
+        customerName: 'Rajesh Nair',
+        currentLtv: 92,
+        thresholdLtv: 90,
+        outstanding: 158607,
+        currentGoldValue: 172400,
+        topUpRequired: 13500,
+      },
+      700,
     );
   },
 };

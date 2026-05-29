@@ -22,6 +22,7 @@ import { AgentSection } from '@/src/features/agent/components/AgentSection';
 import { ReviewDetailRow } from '@/src/features/agent/components/ReviewDetailRow';
 import { Button } from '@/src/shared/components/common/Button';
 import { dialPhone } from '@/src/core/utils/linking';
+import { useServices } from '@/src/core/services/ServiceProvider';
 
 type Outcome = 'promise' | 'no_answer' | 'disputed' | 'escalate';
 
@@ -67,14 +68,19 @@ export default function CallLogScreen() {
     void dialPhone(customer.phone);
   };
 
-  const onSave = () => {
+  const { agentService } = useServices();
+
+  const onSave = async () => {
     if (!outcome) {
       Alert.alert('Select an outcome', 'Please choose a call outcome before saving.');
       return;
     }
-    Alert.alert('Call log saved', `Outcome recorded for ${customer.name}.`, [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+    try {
+      const res = await agentService.logCallOutcome(customer.loanId, outcome, notes.trim() || undefined);
+      Alert.alert('Call log saved', res.message, [{ text: 'OK', onPress: () => router.back() }]);
+    } catch {
+      Alert.alert('Save failed', 'Could not save the call log. Please try again.');
+    }
   };
 
   return (

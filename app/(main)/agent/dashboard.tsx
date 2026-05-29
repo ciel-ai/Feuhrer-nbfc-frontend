@@ -18,6 +18,8 @@ import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { scale, verticalScale } from '@/src/core/utils/responsive';
 import { useUserStore } from '@/src/store/userStore';
 import { useAuthStore } from '@/src/store/authStore';
+import { useServices } from '@/src/core/services/ServiceProvider';
+import type { AgentPendingCounters } from '@/src/entities/agent';
 
 // ---------------------------------------------------------------------------
 // Data
@@ -34,48 +36,25 @@ interface PendingAction {
   route: Parameters<typeof router.push>[0];
 }
 
-const PENDING_ACTIONS: PendingAction[] = [
-  {
-    id: 'kyc',
-    label: 'KYC Review',
-    sublabel: 'Applications pending',
-    count: 14,
-    icon: 'document-text-outline',
-    fg: Colors.primary,
-    bg: Colors.primaryLight,
-    route: '/(main)/agent/kyc-review',
-  },
-  {
-    id: 'credit',
-    label: 'Credit Review',
-    sublabel: 'Pending approval',
-    count: 8,
-    icon: 'trending-up-outline',
-    fg: Colors.goldDark,
-    bg: Colors.goldLight,
-    route: '/(main)/agent/credit-review',
-  },
-  {
-    id: 'gold',
-    label: 'Gold Appraisal',
-    sublabel: 'Valuation needed',
-    count: 3,
-    icon: 'diamond-outline',
-    fg: Colors.teal,
-    bg: Colors.tealLight,
-    route: '/(main)/agent/gold-appraisal',
-  },
-  {
-    id: 'overdue',
-    label: 'Overdue Follow-up',
-    sublabel: 'High priority',
-    count: 22,
-    icon: 'call-outline',
-    fg: Colors.error,
-    bg: Colors.errorLight,
-    route: '/(main)/agent/overdue',
-  },
-];
+function buildPendingActions(c: AgentPendingCounters): PendingAction[] {
+  return [
+    { id: 'kyc', label: 'KYC Review', sublabel: 'Applications flagged', count: c.kycReview, icon: 'document-text-outline', fg: Colors.primary, bg: Colors.primaryLight, route: '/(main)/agent/kyc-review' },
+    { id: 'compliance', label: 'Compliance Review', sublabel: 'PEP / alert flags', count: c.complianceReview, icon: 'shield-checkmark-outline', fg: Colors.purple, bg: Colors.purpleLight, route: '/(main)/agent/compliance-review' },
+    { id: 'credit', label: 'Credit Review', sublabel: 'CIBIL 550–700', count: c.creditReview, icon: 'trending-up-outline', fg: Colors.goldDark, bg: Colors.goldLight, route: '/(main)/agent/credit-review' },
+    { id: 'gold', label: 'Gold Appraisal', sublabel: 'Valuation needed', count: c.goldAppraisal, icon: 'diamond-outline', fg: Colors.teal, bg: Colors.tealLight, route: '/(main)/agent/gold-appraisal' },
+    { id: 'housing', label: 'Housing Review', sublabel: 'Manual sign-off', count: c.housingReview, icon: 'home-outline', fg: Colors.primary, bg: Colors.primaryLight, route: '/(main)/agent/housing-review' },
+    { id: 'overdue', label: 'Overdue Follow-up', sublabel: 'High priority', count: c.overdueFollowup, icon: 'call-outline', fg: Colors.error, bg: Colors.errorLight, route: '/(main)/agent/overdue' },
+  ];
+}
+
+const EMPTY_COUNTERS: AgentPendingCounters = {
+  kycReview: 0,
+  complianceReview: 0,
+  creditReview: 0,
+  goldAppraisal: 0,
+  housingReview: 0,
+  overdueFollowup: 0,
+};
 
 interface ActivityItem {
   id: string;
@@ -139,6 +118,19 @@ const ANDROID_STATUS_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight 
 
 export default function AgentDashboardScreen() {
   const insets = useSafeAreaInsets();
+  const { agentService } = useServices();
+  const [counters, setCounters] = React.useState<AgentPendingCounters>(EMPTY_COUNTERS);
+
+  React.useEffect(() => {
+    let mounted = true;
+    void agentService
+      .getPendingCounters()
+      .then((c) => { if (mounted) setCounters(c); })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, [agentService]);
+
+  const pendingActions = buildPendingActions(counters);
   const user = useUserStore((s) => s.user);
   const fallback = 'Rajesh Kumar';
   const agentName = user?.name ?? fallback;
@@ -186,6 +178,7 @@ export default function AgentDashboardScreen() {
             <View style={styles.headerRight}>
               <Pressable
                 style={styles.iconBtn}
+                onPress={() => router.push('/(main)/agent/notifications')}
                 android_ripple={{ color: 'rgba(255,255,255,0.2)', borderless: true, radius: 20 }}
                 accessibilityRole="button"
                 accessibilityLabel="Notifications"
@@ -227,7 +220,7 @@ export default function AgentDashboardScreen() {
         {/* Pending Actions */}
         <Text style={styles.sectionLabel}>PENDING ACTIONS</Text>
         <View style={styles.bentoGrid}>
-          {PENDING_ACTIONS.map((item) => (
+          {pendingActions.map((item) => (
             <Pressable
               key={item.id}
               style={({ pressed }) => [styles.bentoCell, pressed && styles.pressed]}
@@ -289,6 +282,10 @@ export default function AgentDashboardScreen() {
             <Pressable
               key={tab.id}
               style={styles.navItem}
+              onPress={() => {
+                if (tab.id === 'profile') router.push('/(main)/agent/profile');
+                else if (tab.id === 'lms') router.push('/(main)/agent/overdue');
+              }}
               android_ripple={{ color: `${Colors.primary}15`, borderless: true, radius: 36 }}
               accessibilityRole="button"
               accessibilityLabel={tab.label}

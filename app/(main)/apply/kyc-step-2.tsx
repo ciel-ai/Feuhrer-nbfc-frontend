@@ -270,8 +270,8 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
     marginBottom: Spacing.md,
     textAlign: 'center',

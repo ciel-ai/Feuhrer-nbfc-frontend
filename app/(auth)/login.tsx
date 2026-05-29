@@ -14,7 +14,7 @@ import { router } from 'expo-router';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -139,8 +139,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     marginBottom: Spacing.sm,
   },
@@ -179,15 +179,15 @@ const styles = StyleSheet.create({
     borderRightColor: Colors.border,
   },
   prefixText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textSecondary,
   },
   input: {
     flex: 1,
     paddingHorizontal: Spacing.md,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 16,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.md,
     color: Colors.textPrimary,
   },
   errorText: {

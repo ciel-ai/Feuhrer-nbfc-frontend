@@ -1,4 +1,5 @@
 import React from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   View,
   Text,
@@ -128,7 +129,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
-  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 20, color: Colors.textPrimary },
+  headerTitle: { fontFamily: FontFamily.bold, fontSize: FontSize.xl, color: Colors.textPrimary },
   profileCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -147,11 +148,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { fontFamily: 'Inter_700Bold', fontSize: 24, color: Colors.primary },
-  profileName: { fontFamily: 'Inter_700Bold', fontSize: 18, color: Colors.textPrimary, marginBottom: 2 },
-  profilePhone: { fontFamily: 'Inter_400Regular', fontSize: 13, color: Colors.textSecondary, marginBottom: 6 },
+  avatarText: { fontFamily: FontFamily.bold, fontSize: FontSize['3xl'], color: Colors.primary },
+  profileName: { fontFamily: FontFamily.bold, fontSize: FontSize.lg, color: Colors.textPrimary, marginBottom: 2 },
+  profilePhone: { fontFamily: FontFamily.regular, fontSize: 13, color: Colors.textSecondary, marginBottom: 6 },
   kycBadge: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  kycText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: Colors.success },
+  kycText: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.success },
   menuCard: {
     marginHorizontal: Spacing.xl,
     backgroundColor: Colors.background,
@@ -176,13 +177,13 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
   },
   menuIconDanger: { backgroundColor: Colors.errorLight },
-  menuTitle: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 14, color: Colors.textPrimary },
+  menuTitle: { flex: 1, fontFamily: FontFamily.medium, fontSize: FontSize.base, color: Colors.textPrimary },
   menuTitleDanger: { color: Colors.error },
   divider: { height: 1, backgroundColor: Colors.border, marginLeft: 68 },
   versionText: {
     textAlign: 'center',
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textDisabled,
     marginBottom: Spacing.xl,
   },

@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -165,13 +165,13 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   bannerText: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.goldDark,
   },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
     paddingHorizontal: Spacing.xs,
   },
@@ -205,14 +205,14 @@ const styles = StyleSheet.create({
   },
   cardContent: { flex: 1 },
   cardTitle: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 15,
     color: Colors.textPrimary,
     marginBottom: 2,
   },
   cardSubtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
   },
   radio: {
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     ...Shadow.small,
   },
   infoTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
     marginBottom: Spacing.xs,

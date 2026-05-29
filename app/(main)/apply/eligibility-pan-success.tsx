@@ -9,7 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -104,8 +104,8 @@ const styles = StyleSheet.create({
     gap: Spacing.lg,
   },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.textPrimary,
     textAlign: 'center',
   },
@@ -148,8 +148,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.success,
   },
   statusText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.sm,
     color: Colors.success,
   },
   divider: {

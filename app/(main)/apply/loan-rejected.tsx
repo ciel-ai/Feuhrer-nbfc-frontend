@@ -205,8 +205,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   heroTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     textAlign: 'center',
   },
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
 
   tipsSection: { gap: Spacing.md },
   tipsTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
 
   altOptions: { gap: Spacing.md },
   altOptionsTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },

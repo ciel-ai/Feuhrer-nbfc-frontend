@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
     marginBottom: Spacing.sm,

@@ -122,12 +122,22 @@ export default function OverdueListScreen() {
           renderItem={({ item }) => (
             <CallLogItem
               customer={item}
-              onPress={() =>
-                router.push({
-                  pathname: '/(main)/agent/call-log',
-                  params: { id: item.id, name: item.name },
-                })
-              }
+              onPress={() => {
+                // Route by severity: auction → gold auction; NPA → legal (housing) /
+                // escalation (others); otherwise the standard call-log follow-up.
+                if (item.severity === 'auction') {
+                  router.push({ pathname: '/(main)/agent/gold-auction', params: { loanId: item.loanId } });
+                } else if (item.severity === 'npa') {
+                  router.push({
+                    pathname: item.loanId.startsWith('LOS-HL')
+                      ? '/(main)/agent/legal-notice'
+                      : '/(main)/agent/escalation',
+                    params: { loanId: item.loanId },
+                  });
+                } else {
+                  router.push({ pathname: '/(main)/agent/call-log', params: { id: item.id, name: item.name } });
+                }
+              }}
               onCallPress={item.phone ? () => void dialPhone(item.phone!) : undefined}
             />
           )}

@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -137,8 +137,8 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   heroTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.goldDark,
     textAlign: 'center',
     lineHeight: 30,
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.comingSoonBorder,
   },
   chipText: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.goldDark,
   },
@@ -185,12 +185,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.comingSoonBorder,
   },
   rateBannerText: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 13,
     color: Colors.goldDark,
   },
   rateBannerBold: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     color: Colors.goldDark,
   },
 
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     ...Shadow.small,
   },
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
     marginBottom: Spacing.xs,
@@ -225,14 +225,14 @@ const styles = StyleSheet.create({
   },
   featureContent: { flex: 1 },
   featureTitle: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textPrimary,
     marginBottom: 2,
   },
   featureDesc: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     lineHeight: 17,
   },
@@ -260,8 +260,8 @@ const styles = StyleSheet.create({
   },
   calcLinkText: {
     flex: 1,
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.primary,
   },
 

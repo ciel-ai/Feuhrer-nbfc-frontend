@@ -13,7 +13,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
 import { useUserStore } from '@/src/store/userStore';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -174,8 +174,8 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     marginBottom: Spacing.sm,
   },
@@ -187,8 +187,8 @@ const styles = StyleSheet.create({
 
   inputSection: { marginBottom: Spacing.lg },
   label: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 12,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     letterSpacing: 0.5,
     marginBottom: Spacing.sm,
@@ -207,8 +207,8 @@ const styles = StyleSheet.create({
   inputIcon: { flexShrink: 0 },
   input: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 16,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.md,
     color: Colors.textPrimary,
   },
   errorText: {
@@ -235,8 +235,8 @@ const styles = StyleSheet.create({
   },
   infoText: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     lineHeight: 17,
   },

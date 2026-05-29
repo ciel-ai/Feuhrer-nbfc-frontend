@@ -28,6 +28,8 @@ import {
   ActionItem,
 } from '@/src/features/agent/components/ActionButtonRow';
 import { ImageViewerModal } from '@/src/features/agent/components/ImageViewerModal';
+import { useServices } from '@/src/core/services/ServiceProvider';
+import type { AgentReviewOutcome } from '@/src/entities/agent';
 
 interface DocRow {
   id: string;
@@ -66,10 +68,20 @@ export default function KycReviewScreen() {
   const [viewerUri, setViewerUri] = useState<string | null>(null);
   const [capturedSelfieUri, setCapturedSelfieUri] = useState<string | null>(null);
 
-  const onAction = (label: string) => {
-    Alert.alert(label, `${label} action recorded for ${MOCK_APPLICANT.name}.`, [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+  const { agentService } = useServices();
+
+  const decide = async (outcome: AgentReviewOutcome) => {
+    try {
+      const res = await agentService.submitReviewDecision({
+        queue: 'kyc',
+        applicationId: MOCK_APPLICANT.appId,
+        outcome,
+        remarks: notes.trim() || undefined,
+      });
+      Alert.alert('KYC review', res.message, [{ text: 'OK', onPress: () => router.back() }]);
+    } catch {
+      Alert.alert('Action failed', 'Could not record the decision. Please try again.');
+    }
   };
 
   const handleRecaptureSelfie = async () => {
@@ -93,9 +105,9 @@ export default function KycReviewScreen() {
 
   // design.md canonical 3-up order: Request Docs | Reject | Approve
   const actions: ActionItem[] = [
-    { label: 'Request docs', tone: 'neutral', icon: 'document-attach', onPress: () => onAction('Request docs') },
-    { label: 'Reject', tone: 'reject', icon: 'close', onPress: () => onAction('Reject KYC') },
-    { label: 'Approve', tone: 'approve', icon: 'checkmark', onPress: () => onAction('Approve KYC') },
+    { label: 'Request docs', tone: 'neutral', icon: 'document-attach', onPress: () => decide('request_docs') },
+    { label: 'Reject', tone: 'reject', icon: 'close', onPress: () => decide('reject') },
+    { label: 'Approve', tone: 'approve', icon: 'checkmark', onPress: () => decide('approve') },
   ];
 
   const selfieUri = capturedSelfieUri ?? MOCK_KYC_IMAGES.selfie;

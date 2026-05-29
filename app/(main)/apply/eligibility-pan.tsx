@@ -11,7 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -124,8 +124,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     marginBottom: Spacing.sm,
   },
@@ -146,8 +146,8 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     height: 52,
     paddingHorizontal: Spacing.md,
-    fontFamily: 'Inter_500Medium',
-    fontSize: 18,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.lg,
     color: Colors.textPrimary,
     letterSpacing: 2,
     backgroundColor: Colors.background,
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
   },
   infoTitle: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.primary,
     marginBottom: Spacing.xs,

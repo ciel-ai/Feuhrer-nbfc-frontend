@@ -20,7 +20,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Button } from '@/src/shared/components/common/Button';
 
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 26,
     color: Colors.primary,
     textAlign: 'center',
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     backgroundColor: Colors.primaryLight,
   },
-  apptHeaderText: { fontFamily: 'Inter_700Bold', fontSize: 14, color: Colors.primary },
+  apptHeaderText: { fontFamily: FontFamily.bold, fontSize: FontSize.base, color: Colors.primary },
   apptDivider: { height: 1, backgroundColor: Colors.border },
   apptRow: {
     flexDirection: 'row',
@@ -274,8 +274,8 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   apptLabel: { ...Typography.body, color: Colors.textSecondary, flexShrink: 0 },
-  apptValue: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textPrimary, textAlign: 'right', flex: 1 },
-  refId: { fontFamily: 'Inter_700Bold', fontSize: 14, color: Colors.primary, letterSpacing: 1 },
+  apptValue: { fontFamily: FontFamily.semiBold, fontSize: 13, color: Colors.textPrimary, textAlign: 'right', flex: 1 },
+  refId: { fontFamily: FontFamily.bold, fontSize: FontSize.base, color: Colors.primary, letterSpacing: 1 },
   notifRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     padding: Spacing.md,
     backgroundColor: Colors.successLight,
   },
-  notifText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, color: Colors.success, lineHeight: 16 },
+  notifText: { flex: 1, fontFamily: FontFamily.regular, fontSize: FontSize.sm, color: Colors.success, lineHeight: 16 },
 
   stepperCard: {
     width: '100%',
@@ -294,8 +294,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   stepperTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 14,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
     marginBottom: Spacing.md,
   },
@@ -328,14 +328,14 @@ const styles = StyleSheet.create({
     zIndex: -1,
   },
   stepLabel: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 10,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.xs,
     color: Colors.textDisabled,
     textAlign: 'center',
     lineHeight: 14,
   },
   stepLabelActive: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     color: Colors.success,
   },
 
@@ -363,8 +363,8 @@ const styles = StyleSheet.create({
   },
   actionText: {
     flex: 1,
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
   },
   actionDivider: { height: 1, backgroundColor: Colors.border, marginLeft: 68 },

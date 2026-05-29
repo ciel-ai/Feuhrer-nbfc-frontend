@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     fontFamily: FontFamily.bold,
-    fontSize: 22,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     textAlign: 'center',
     lineHeight: 28,
@@ -250,14 +250,14 @@ const styles = StyleSheet.create({
   },
   refHeaderText: {
     fontFamily: FontFamily.semiBold,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   refNumber: {
     fontFamily: FontFamily.bold,
-    fontSize: 20,
+    fontSize: FontSize.xl,
     color: Colors.primary,
     letterSpacing: 1,
     marginBottom: Spacing.sm,
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
   },
   timelineHeader: {
     fontFamily: FontFamily.bold,
-    fontSize: 10,
+    fontSize: FontSize.xs,
     color: Colors.textSecondary,
     letterSpacing: 0.8,
     marginBottom: 2,
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
   },
   debugTitle: {
     fontFamily: FontFamily.bold,
-    fontSize: 10,
+    fontSize: FontSize.xs,
     color: Colors.goldDark,
     letterSpacing: 0.8,
   },
@@ -454,6 +454,6 @@ const styles = StyleSheet.create({
   debugBtnReject: { borderColor: Colors.error },
   debugBtnText: {
     fontFamily: FontFamily.semiBold,
-    fontSize: 12,
+    fontSize: FontSize.sm,
   },
 });

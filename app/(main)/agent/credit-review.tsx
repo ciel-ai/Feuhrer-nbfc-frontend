@@ -17,6 +17,8 @@ import { Colors } from '@/src/core/theme/colors';
 import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { scale, verticalScale } from '@/src/core/utils/responsive';
+import { useServices } from '@/src/core/services/ServiceProvider';
+import type { AgentReviewOutcome } from '@/src/entities/agent';
 
 // ---------------------------------------------------------------------------
 // Sparkline (polyline via rotated Views — no SVG dependency)
@@ -131,10 +133,19 @@ const ANDROID_STATUS_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight 
 export default function CreditReviewScreen() {
   const insets = useSafeAreaInsets();
 
-  const onAction = (label: string) => {
-    Alert.alert(label, `${label} recorded for ${APPLICANT.name}.`, [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+  const { agentService } = useServices();
+
+  const decide = async (outcome: AgentReviewOutcome) => {
+    try {
+      const res = await agentService.submitReviewDecision({
+        queue: 'credit',
+        applicationId: APPLICANT.appId,
+        outcome,
+      });
+      Alert.alert('Credit review', res.message, [{ text: 'OK', onPress: () => router.back() }]);
+    } catch {
+      Alert.alert('Action failed', 'Could not record the decision. Please try again.');
+    }
   };
 
   const bottomBarHeight = insets.bottom + scale(130);
@@ -279,7 +290,7 @@ export default function CreditReviewScreen() {
         <View style={styles.actionBar}>
           <Pressable
             style={[styles.actionBtn, styles.actionOutline]}
-            onPress={() => onAction('Request Docs')}
+            onPress={() => decide('request_docs')}
             android_ripple={{ color: `${Colors.primary}15` }}
             accessibilityRole="button"
             accessibilityLabel="Request additional documents"
@@ -288,7 +299,7 @@ export default function CreditReviewScreen() {
           </Pressable>
           <Pressable
             style={[styles.actionBtn, styles.actionOutlineError]}
-            onPress={() => onAction('Reject')}
+            onPress={() => decide('reject')}
             android_ripple={{ color: `${Colors.error}15` }}
             accessibilityRole="button"
             accessibilityLabel="Reject credit application"
@@ -297,7 +308,7 @@ export default function CreditReviewScreen() {
           </Pressable>
           <Pressable
             style={[styles.actionBtn, styles.actionFilled, { flex: 1.5 }]}
-            onPress={() => onAction('Approve')}
+            onPress={() => decide('approve')}
             android_ripple={{ color: 'rgba(255,255,255,0.2)' }}
             accessibilityRole="button"
             accessibilityLabel="Approve credit application"

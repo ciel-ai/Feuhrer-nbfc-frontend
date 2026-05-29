@@ -26,6 +26,8 @@ import {
   ActionButtonRow,
   ActionItem,
 } from '@/src/features/agent/components/ActionButtonRow';
+import { useServices } from '@/src/core/services/ServiceProvider';
+import type { AgentReviewOutcome } from '@/src/entities/agent';
 
 const STEPS = [
   { label: 'Income' },
@@ -46,6 +48,7 @@ interface ClearanceItem {
 const CLEARANCES: ClearanceItem[] = [
   { id: 'income', label: 'Income verification', detail: 'Salary slips · ITR 2 yrs', tone: 'approved', status: 'Verified' },
   { id: 'cibil', label: 'CIBIL clearance', detail: 'Score 738 · Good', tone: 'approved', status: 'Cleared' },
+  { id: 'cersai', label: 'CERSAI encumbrance', detail: 'Central registry check', tone: 'approved', status: 'No charge' },
   { id: 'legal', label: 'Legal clearance', detail: 'Title deed · Encumbrance cert.', tone: 'review', status: 'In review' },
   { id: 'tech', label: 'Technical valuation', detail: 'Property visit · Approved value ₹62L', tone: 'pending', status: 'Pending' },
   { id: 'pmay', label: 'PMAY eligibility', detail: 'MIG-1 subsidy', tone: 'notStarted', status: 'Not started' },
@@ -62,16 +65,25 @@ const MOCK_APPLICATION = {
 export default function HousingReviewScreen() {
   const insets = useSafeAreaInsets();
 
-  const onAction = (label: string) => {
-    Alert.alert(label, `${label} recorded for ${MOCK_APPLICATION.name}.`, [
-      { text: 'OK', onPress: () => router.back() },
-    ]);
+  const { agentService } = useServices();
+
+  const decide = async (outcome: AgentReviewOutcome) => {
+    try {
+      const res = await agentService.submitReviewDecision({
+        queue: 'housing',
+        applicationId: MOCK_APPLICATION.appId,
+        outcome,
+      });
+      Alert.alert('Housing review', res.message, [{ text: 'OK', onPress: () => router.back() }]);
+    } catch {
+      Alert.alert('Action failed', 'Could not record the decision. Please try again.');
+    }
   };
 
   // design.md canonical order: less-committal → more-committal
   const actions: ActionItem[] = [
-    { label: 'Reject', tone: 'reject', icon: 'close', onPress: () => onAction('Reject housing loan') },
-    { label: 'Approve', tone: 'approve', icon: 'checkmark', onPress: () => onAction('Approve housing loan') },
+    { label: 'Reject', tone: 'reject', icon: 'close', onPress: () => decide('reject') },
+    { label: 'Approve', tone: 'approve', icon: 'checkmark', onPress: () => decide('approve') },
   ];
 
   return (

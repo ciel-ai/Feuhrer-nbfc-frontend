@@ -17,7 +17,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing } from '@/src/core/theme/spacing';
 import { useAuthStore } from '@/src/store/authStore';
 import { useUserStore } from '@/src/store/userStore';
@@ -250,16 +250,16 @@ const styles = StyleSheet.create({
   },
 
   brand: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 18,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.lg,
     color: Colors.primary,
     letterSpacing: 0.5,
     marginBottom: Spacing.lg,
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.textPrimary,
     textAlign: 'center',
   },
@@ -336,8 +336,8 @@ const styles = StyleSheet.create({
   },
 
   keyText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 22,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize['2xl'],
     color: Colors.textPrimary,
   },
 

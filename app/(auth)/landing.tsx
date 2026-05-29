@@ -10,7 +10,7 @@ import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Button } from '@/src/shared/components/common/Button';
 
@@ -104,13 +104,13 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   brandName: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 24,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['3xl'],
     color: Colors.primary,
     letterSpacing: 1,
   },
   brandTagline: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.textSecondary,
     letterSpacing: 3,
@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.primary,
     marginBottom: Spacing.sm,
   },
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   badgeText: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.textSecondary,
   },

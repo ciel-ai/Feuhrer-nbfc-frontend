@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   View,
   Text,
@@ -267,18 +268,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   avatarText: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 16,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.md,
     color: Colors.primary,
   },
   greeting: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
   },
   userName: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 16,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.md,
     color: Colors.textPrimary,
   },
   bellButton: {
@@ -311,13 +312,13 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 16,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.md,
     color: Colors.textPrimary,
     marginBottom: Spacing.md,
   },
   seeAll: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.primary,
     marginBottom: Spacing.md,

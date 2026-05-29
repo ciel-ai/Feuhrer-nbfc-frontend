@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing } from '@/src/core/theme/spacing';
 import { LoadingSpinner } from '@/src/shared/components/common/LoadingSpinner';
 import { Button } from '@/src/shared/components/common/Button';
@@ -119,10 +119,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  lockIcon: { fontSize: 28 },
+  lockIcon: { fontSize: FontSize['4xl'] },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 18,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.lg,
     color: Colors.primary,
     textAlign: 'center',
     marginBottom: Spacing.sm,
@@ -153,8 +153,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.success,
   },
   badgeText: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 10,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.xs,
     color: Colors.textDisabled,
     letterSpacing: 0.5,
   },

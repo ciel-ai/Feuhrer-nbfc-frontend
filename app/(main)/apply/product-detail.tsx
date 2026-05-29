@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -243,8 +243,8 @@ const styles = StyleSheet.create({
     ...Shadow.small,
   },
   mrpBadgeText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.sm,
     color: Colors.textPrimary,
   },
 
@@ -255,8 +255,8 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   productName: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
     marginBottom: 4,
   },
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     ...Shadow.small,
   },
   cardTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
     marginBottom: Spacing.md,
@@ -308,14 +308,14 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   rupeeSign: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
   },
   loanInput: {
     flex: 1,
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.textPrimary,
   },
   hintText: { ...Typography.caption, color: Colors.textDisabled, marginBottom: Spacing.sm },
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   tenureBtnActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  tenureBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: Colors.textSecondary },
+  tenureBtnText: { fontFamily: FontFamily.semiBold, fontSize: 13, color: Colors.textSecondary },
   tenureBtnTextActive: { color: Colors.textWhite },
   rateRow: {
     flexDirection: 'row',
@@ -354,13 +354,13 @@ const styles = StyleSheet.create({
   },
   emiMain: { alignItems: 'center', paddingVertical: Spacing.lg },
   emiLabel: { ...Typography.captionMedium, color: Colors.textSecondary, marginBottom: 4 },
-  emiAmount: { fontFamily: 'Inter_700Bold', fontSize: 30, color: Colors.primary, marginBottom: 4 },
+  emiAmount: { fontFamily: FontFamily.bold, fontSize: 30, color: Colors.primary, marginBottom: 4 },
   emiSub: { ...Typography.caption, color: Colors.textSecondary },
   emiDivider: { height: 1, backgroundColor: Colors.border },
   emiBreakdown: { padding: Spacing.md, gap: Spacing.sm },
   emiRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   emiRowLabel: { ...Typography.body, color: Colors.textSecondary },
-  emiRowValue: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  emiRowValue: { fontFamily: FontFamily.semiBold, fontSize: 13 },
 
   featureRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginBottom: Spacing.sm },
   featureIcon: {

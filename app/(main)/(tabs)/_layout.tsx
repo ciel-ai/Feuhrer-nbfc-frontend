@@ -2,7 +2,7 @@ import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontSize } from '@/src/core/theme/typography';
 import { scale } from '@/src/core/utils/responsive';
 
 type IoniconName = keyof typeof Ionicons.glyphMap;
@@ -40,7 +40,7 @@ export default function TabsLayout() {
         },
         tabBarLabelStyle: {
           ...Typography.tiny,
-          fontSize: 10,
+          fontSize: FontSize.xs,
         },
       }}
     >

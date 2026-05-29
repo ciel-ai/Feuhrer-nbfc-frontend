@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   View,
   Text,
@@ -308,7 +309,7 @@ export default function LoanDetailScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.backgroundLight },
   loadingContainer: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  errorText: { fontFamily: 'Inter_400Regular', fontSize: 14, color: Colors.textSecondary },
+  errorText: { fontFamily: FontFamily.regular, fontSize: FontSize.base, color: Colors.textSecondary },
   content: { padding: Spacing.xl, paddingBottom: Spacing.md },
   summaryCard: {
     backgroundColor: Colors.navy,
@@ -319,10 +320,10 @@ const styles = StyleSheet.create({
     ...Shadow.medium,
   },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  summaryLabel: { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255,255,255,0.6)', letterSpacing: 0.5 },
-  summaryValue: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: Colors.textWhite },
-  emiHighlight: { fontFamily: 'Inter_700Bold', fontSize: 18, color: Colors.textWhite },
-  sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, color: Colors.textPrimary, marginBottom: Spacing.md },
+  summaryLabel: { fontFamily: FontFamily.regular, fontSize: 11, color: 'rgba(255,255,255,0.6)', letterSpacing: 0.5 },
+  summaryValue: { fontFamily: FontFamily.semiBold, fontSize: FontSize.base, color: Colors.textWhite },
+  emiHighlight: { fontFamily: FontFamily.bold, fontSize: FontSize.lg, color: Colors.textWhite },
+  sectionTitle: { fontFamily: FontFamily.bold, fontSize: FontSize.md, color: Colors.textPrimary, marginBottom: Spacing.md },
   emiRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -335,14 +336,14 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   emiDateBlock: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  emiDate: { fontFamily: 'Inter_500Medium', fontSize: 13, color: Colors.textPrimary },
+  emiDate: { fontFamily: FontFamily.medium, fontSize: 13, color: Colors.textPrimary },
   emiStatusDot: { width: 8, height: 8, borderRadius: 4 },
   dotPaid: { backgroundColor: Colors.success },
   dotOverdue: { backgroundColor: Colors.error },
   dotPending: { backgroundColor: Colors.textDisabled },
   emiAmounts: { flex: 1 },
-  emiTotal: { fontFamily: 'Inter_700Bold', fontSize: 14, color: Colors.textPrimary },
-  emiBreakdown: { fontFamily: 'Inter_400Regular', fontSize: 10, color: Colors.textSecondary },
+  emiTotal: { fontFamily: FontFamily.bold, fontSize: FontSize.base, color: Colors.textPrimary },
+  emiBreakdown: { fontFamily: FontFamily.regular, fontSize: FontSize.xs, color: Colors.textSecondary },
   statusChip: {
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -352,7 +353,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   chipPaid: { backgroundColor: Colors.successLight, borderColor: Colors.success },
-  statusChipText: { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: Colors.textSecondary },
+  statusChipText: { fontFamily: FontFamily.semiBold, fontSize: FontSize.xs, color: Colors.textSecondary },
   chipPaidText: { color: Colors.success },
   footer: {
     paddingHorizontal: Spacing.xl,
@@ -380,7 +381,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primaryLight,
   },
   actionBtnText: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.primary,
   },

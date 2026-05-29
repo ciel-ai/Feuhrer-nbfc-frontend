@@ -1,4 +1,5 @@
 import React from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   View,
   Text,
@@ -109,8 +110,8 @@ export default function AffordableHousingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.backgroundLight },
   content: { padding: Spacing.xl, paddingBottom: Spacing.md },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 22, color: Colors.textPrimary, marginBottom: 4 },
-  subtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, color: Colors.textSecondary, marginBottom: Spacing.lg },
+  title: { fontFamily: FontFamily.bold, fontSize: FontSize['2xl'], color: Colors.textPrimary, marginBottom: 4 },
+  subtitle: { fontFamily: FontFamily.regular, fontSize: FontSize.base, color: Colors.textSecondary, marginBottom: Spacing.lg },
   pmayBanner: {
     backgroundColor: Colors.primary,
     borderRadius: BorderRadius.xl,
@@ -125,9 +126,9 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: Spacing.sm,
   },
-  pmayBadgeText: { fontFamily: 'Inter_700Bold', fontSize: 9, color: Colors.textWhite, letterSpacing: 1 },
-  pmayTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, color: Colors.textWhite, marginBottom: Spacing.sm },
-  pmayLink: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: 'rgba(255,255,255,0.9)' },
+  pmayBadgeText: { fontFamily: FontFamily.bold, fontSize: 9, color: Colors.textWhite, letterSpacing: 1 },
+  pmayTitle: { fontFamily: FontFamily.bold, fontSize: FontSize.md, color: Colors.textWhite, marginBottom: Spacing.sm },
+  pmayLink: { fontFamily: FontFamily.semiBold, fontSize: 13, color: 'rgba(255,255,255,0.9)' },
   detailsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginBottom: Spacing.md },
   detailCard: {
     width: '48%',
@@ -138,8 +139,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     ...Shadow.small,
   },
-  detailLabel: { fontFamily: 'Inter_400Regular', fontSize: 11, color: Colors.textSecondary, marginBottom: 4 },
-  detailValue: { fontFamily: 'Inter_700Bold', fontSize: 16, color: Colors.textPrimary },
+  detailLabel: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textSecondary, marginBottom: 4 },
+  detailValue: { fontFamily: FontFamily.bold, fontSize: FontSize.md, color: Colors.textPrimary },
   card: {
     backgroundColor: Colors.background,
     borderRadius: BorderRadius.xl,
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
-  cardTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, color: Colors.textPrimary, marginBottom: Spacing.md },
+  cardTitle: { fontFamily: FontFamily.bold, fontSize: FontSize.md, color: Colors.textPrimary, marginBottom: Spacing.md },
   featureRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: Spacing.md, gap: Spacing.md },
   featureIcon: {
     width: 40,
@@ -161,10 +162,10 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   featureContent: { flex: 1 },
-  featureLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: Colors.textPrimary, marginBottom: 2 },
-  featureDesc: { fontFamily: 'Inter_400Regular', fontSize: 12, color: Colors.textSecondary },
+  featureLabel: { fontFamily: FontFamily.semiBold, fontSize: FontSize.base, color: Colors.textPrimary, marginBottom: 2 },
+  featureDesc: { fontFamily: FontFamily.regular, fontSize: FontSize.sm, color: Colors.textSecondary },
   eligibilityRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.sm, marginBottom: Spacing.sm },
-  eligibilityText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, color: Colors.textPrimary, lineHeight: 18 },
+  eligibilityText: { flex: 1, fontFamily: FontFamily.regular, fontSize: 13, color: Colors.textPrimary, lineHeight: 18 },
   footer: {
     paddingHorizontal: Spacing.xl,
     paddingBottom: Spacing.xl,

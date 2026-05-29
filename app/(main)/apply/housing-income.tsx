@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   },
   stepBadgeText: {
     fontFamily: FontFamily.bold,
-    fontSize: 10,
+    fontSize: FontSize.xs,
     color: Colors.primary,
     letterSpacing: 0.8,
   },

@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -52,20 +53,20 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   headerTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.textPrimary,
   },
   content: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.xl },
   emptyState: { alignItems: 'center', gap: Spacing.md },
   emptyTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 18,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.lg,
     color: Colors.textPrimary,
   },
   emptySubtitle: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.base,
     color: Colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,

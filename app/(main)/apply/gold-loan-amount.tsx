@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -216,14 +216,14 @@ const styles = StyleSheet.create({
     ...Shadow.small,
   },
   cardLabel: {
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 11,
     color: Colors.textSecondary,
     letterSpacing: 0.5,
   },
 
   loanAmountText: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 30,
     color: Colors.primary,
   },
@@ -255,8 +255,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
   },
   sliderBtnText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.sm,
     color: Colors.primary,
   },
   sliderRange: {
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
   },
   tenureText: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textSecondary,
   },
@@ -317,8 +317,8 @@ const styles = StyleSheet.create({
   },
   repayContent: { flex: 1 },
   repayLabel: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
     marginBottom: 2,
   },
@@ -342,8 +342,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primaryLight,
   },
   summaryHeaderText: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 14,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.base,
     color: Colors.primary,
   },
   summaryDivider: { height: 1, backgroundColor: Colors.border },
@@ -355,9 +355,9 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
   },
   summaryLabel: { ...Typography.body, color: Colors.textSecondary },
-  summaryValue: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: Colors.textPrimary },
-  summaryLabelBold: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: Colors.textPrimary },
-  summaryValueBold: { fontFamily: 'Inter_700Bold', fontSize: 18, color: Colors.primary },
+  summaryValue: { fontFamily: FontFamily.semiBold, fontSize: FontSize.base, color: Colors.textPrimary },
+  summaryLabelBold: { fontFamily: FontFamily.semiBold, fontSize: FontSize.base, color: Colors.textPrimary },
+  summaryValueBold: { fontFamily: FontFamily.bold, fontSize: FontSize.lg, color: Colors.primary },
   rateRow: {
     flexDirection: 'row',
     alignItems: 'center',

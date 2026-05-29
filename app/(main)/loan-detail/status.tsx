@@ -245,8 +245,8 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   summaryAmount: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 24,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['3xl'],
     color: Colors.primary,
   },
   summaryType: {
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
   },
 
   timelineTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },

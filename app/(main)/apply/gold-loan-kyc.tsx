@@ -131,7 +131,7 @@ const fi = StyleSheet.create({
   wrapper: { marginBottom: Spacing.md },
   label: {
     fontFamily: FontFamily.medium,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     marginBottom: 6,
     textTransform: 'uppercase',
@@ -556,7 +556,7 @@ const pb = StyleSheet.create({
   fill: { height: '100%', width: '50%', backgroundColor: Colors.gold, borderRadius: 3 },
   label: {
     fontFamily: FontFamily.medium,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     textAlign: 'right',
   },
@@ -567,7 +567,7 @@ const pb = StyleSheet.create({
 const gs = StyleSheet.create({
   label: {
     fontFamily: FontFamily.medium,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     marginBottom: 8,
     textTransform: 'uppercase',
@@ -611,7 +611,7 @@ const styles = StyleSheet.create({
   },
   summaryText: {
     fontFamily: FontFamily.medium,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.primary,
     flex: 1,
   },
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
   secureText: {
     flex: 1,
     fontFamily: FontFamily.regular,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.primary,
     lineHeight: 17,
   },
@@ -679,7 +679,7 @@ const styles = StyleSheet.create({
   nextStepsText: {
     flex: 1,
     fontFamily: FontFamily.regular,
-    fontSize: 12,
+    fontSize: FontSize.sm,
     color: Colors.primary,
     lineHeight: 17,
   },

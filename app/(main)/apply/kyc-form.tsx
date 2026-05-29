@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FontFamily, FontSize } from '@/src/core/theme/typography';
 import {
   View,
   Text,
@@ -121,8 +122,8 @@ function InputField({
 const fi = StyleSheet.create({
   wrapper: { marginBottom: Spacing.md },
   label: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 12,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     marginBottom: 6,
     textTransform: 'uppercase',
@@ -134,14 +135,14 @@ const fi = StyleSheet.create({
     borderRadius: BorderRadius.md,
     height: 52,
     paddingHorizontal: Spacing.md,
-    fontFamily: 'Inter_500Medium',
+    fontFamily: FontFamily.medium,
     fontSize: 15,
     color: Colors.textPrimary,
     backgroundColor: Colors.background,
   },
   inputError: { borderColor: Colors.error },
   error: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 11,
     color: Colors.error,
     marginTop: 4,
@@ -323,8 +324,8 @@ export default function KYCFormScreen() {
 
 const genderS = StyleSheet.create({
   label: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 12,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.sm,
     color: Colors.textSecondary,
     marginBottom: 8,
     textTransform: 'uppercase',
@@ -344,7 +345,7 @@ const genderS = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   optionActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  optionText: { fontFamily: 'Inter_500Medium', fontSize: 13, color: Colors.textSecondary },
+  optionText: { fontFamily: FontFamily.medium, fontSize: 13, color: Colors.textSecondary },
   optionTextActive: { color: Colors.textWhite },
 });
 
@@ -369,20 +370,20 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   summaryText: {
-    fontFamily: 'Inter_500Medium',
-    fontSize: 12,
+    fontFamily: FontFamily.medium,
+    fontSize: FontSize.sm,
     color: Colors.primary,
     flex: 1,
   },
 
   stepTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 20,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.xl,
     color: Colors.primary,
     marginBottom: 4,
   },
   stepSub: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 13,
     color: Colors.textSecondary,
     marginBottom: Spacing.md,
@@ -400,8 +401,8 @@ const styles = StyleSheet.create({
   },
   noteText: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.sm,
     color: Colors.primary,
     lineHeight: 17,
   },

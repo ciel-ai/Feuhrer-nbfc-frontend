@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { Button } from '@/src/shared/components/common/Button';
@@ -249,8 +249,8 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
   title: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 22,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['2xl'],
     color: Colors.textPrimary,
     marginBottom: Spacing.sm,
   },
@@ -293,13 +293,13 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   permissionTitle: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
   },
   requiredStar: {
     color: Colors.error,
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
   },
   permissionDescription: {
     ...Typography.caption,
@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
   },
   warningText: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 13,
     color: Colors.error,
     lineHeight: 18,
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundLight,
   },
   mandatoryNote: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: FontFamily.regular,
     fontSize: 11,
     color: Colors.textDisabled,
     marginTop: Spacing.xs,

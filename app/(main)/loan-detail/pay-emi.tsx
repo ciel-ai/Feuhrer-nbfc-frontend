@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   emiMetaDivider: { width: 1, height: 28, backgroundColor: 'rgba(255,255,255,0.3)' },
 
   sectionTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },

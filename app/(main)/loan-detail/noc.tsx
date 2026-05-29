@@ -224,8 +224,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   heroTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 24,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize['3xl'],
     color: Colors.primary,
     textAlign: 'center',
   },
@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
 
   newLoanSection: { gap: Spacing.sm },
   newLoanTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: FontFamily.bold,
     fontSize: 15,
     color: Colors.textPrimary,
   },

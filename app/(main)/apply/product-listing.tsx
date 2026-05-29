@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/src/core/theme/colors';
-import { Typography } from '@/src/core/theme/typography';
+import { Typography, FontFamily, FontSize } from '@/src/core/theme/typography';
 import { Spacing, BorderRadius, Shadow } from '@/src/core/theme/spacing';
 import { Header } from '@/src/shared/components/common/Header';
 import { scale } from '@/src/core/utils/responsive';
@@ -219,8 +219,8 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
     height: '100%',
   },
@@ -266,8 +266,8 @@ const styles = StyleSheet.create({
   },
   rowInfo: { flex: 1 },
   productName: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 14,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.base,
     color: Colors.textPrimary,
     marginBottom: 2,
   },
@@ -282,20 +282,20 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   priceLabel: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 10,
+    fontFamily: FontFamily.regular,
+    fontSize: FontSize.xs,
     color: Colors.textDisabled,
     marginBottom: 1,
   },
   mrp: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.sm,
     color: Colors.textPrimary,
   },
   priceDivider: { width: 1, height: 28, backgroundColor: Colors.border },
   loanAmt: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 12,
+    fontFamily: FontFamily.bold,
+    fontSize: FontSize.sm,
     color: Colors.primary,
   },
 
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   applyBtnText: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: FontFamily.semiBold,
     fontSize: 13,
     color: Colors.textWhite,
   },
@@ -318,8 +318,8 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   emptyTitle: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
+    fontFamily: FontFamily.semiBold,
+    fontSize: FontSize.md,
     color: Colors.textSecondary,
   },
   emptySubtext: {
